@@ -654,14 +654,28 @@ const DataService = {
     },
 
     // 2. DANH MỤC DỊCH VỤ (CATEGORIES)
+    normalizeCategories(list) {
+        if (!Array.isArray(list)) return [];
+        return list.map(c => {
+            const copy = { ...c };
+            if (typeof copy.fields === 'string') {
+                try { copy.fields = JSON.parse(copy.fields); } catch (e) { copy.fields = []; }
+            }
+            if (typeof copy.requiresApproval === 'string') {
+                copy.requiresApproval = copy.requiresApproval.toLowerCase() === 'true';
+            }
+            if (copy.id) copy.id = String(copy.id).trim();
+            return copy;
+        });
+    },
     getCategories() {
         const stored = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
         if (!stored) {
             const initial = (window.SHARED_SHEET_DATA && window.SHARED_SHEET_DATA.categories) ? window.SHARED_SHEET_DATA.categories : DEFAULT_CATEGORIES;
             localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(initial));
-            return initial;
+            return this.normalizeCategories(initial);
         }
-        return JSON.parse(stored);
+        return this.normalizeCategories(JSON.parse(stored));
     },
     saveCategories(data) {
         localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(data));
@@ -846,6 +860,50 @@ const DataService = {
     },
 
     // 4. LỊCH ĐẶT (BOOKINGS)
+    normalizeDateStr(val) {
+        if (!val) return '';
+        const str = String(val).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+        // Xử lý chuỗi ISO từ Google Sheets (VD: 2026-11-20T17:00:00.000Z)
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+        return str;
+    },
+    normalizeTimeStr(val) {
+        if (!val) return '';
+        const str = String(val).trim();
+        const m = str.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+        if (m) return `${m[1].padStart(2, '0')}:${m[2]}`;
+        // Xử lý chuỗi ISO giờ từ Google Sheets (VD: 1899-12-30T01:00:00.000Z)
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            return `${hh}:${mm}`;
+        }
+        return str;
+    },
+    normalizeBookings(list) {
+        if (!Array.isArray(list)) return [];
+        return list.map(b => {
+            const copy = { ...b };
+            if (copy.id) copy.id = String(copy.id).trim();
+            if (copy.resourceId) copy.resourceId = String(copy.resourceId).trim();
+            if (copy.status) copy.status = String(copy.status).trim();
+            if (copy.date) copy.date = this.normalizeDateStr(copy.date);
+            if (copy.startTime) copy.startTime = this.normalizeTimeStr(copy.startTime);
+            if (copy.endTime) copy.endTime = this.normalizeTimeStr(copy.endTime);
+            if (typeof copy.details === 'string') {
+                try { copy.details = JSON.parse(copy.details); } catch (e) { copy.details = {}; }
+            }
+            return copy;
+        });
+    },
     getBookings() {
         const stored = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
         if (!stored) {
@@ -853,9 +911,9 @@ const DataService = {
                 ? window.SHARED_SHEET_DATA.bookings
                 : getSampleBookings();
             localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(initial));
-            return initial;
+            return this.normalizeBookings(initial);
         }
-        return JSON.parse(stored);
+        return this.normalizeBookings(JSON.parse(stored));
     },
     saveBookings(data) {
         localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(data));
@@ -1309,18 +1367,18 @@ const DataService = {
             const res = await fetch(sheetUrl);
             const json = await res.json();
             if (json && json.status === 'success' && json.data) {
-                // Nhận dữ liệu từ Google Sheet và lưu an toàn vào hệ thống
+                // Nhận dữ liệu từ Google Sheet và chuẩn hóa trước khi lưu vào hệ thống
                 if (json.data.whitelist && json.data.whitelist.length > 0) {
                     localStorage.setItem(STORAGE_KEYS.WHITELIST, JSON.stringify(json.data.whitelist));
                 }
                 if (json.data.categories && json.data.categories.length > 0) {
-                    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(json.data.categories));
+                    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(this.normalizeCategories(json.data.categories)));
                 }
                 if (json.data.resources && json.data.resources.length > 0) {
                     localStorage.setItem(STORAGE_KEYS.RESOURCES, JSON.stringify(json.data.resources));
                 }
                 if (json.data.bookings) {
-                    localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(json.data.bookings));
+                    localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(this.normalizeBookings(json.data.bookings)));
                 }
                 localStorage.setItem('weblich_sheet_file_timestamp', new Date().toISOString());
                 if (typeof window.onExternalDataUpdate === 'function') {

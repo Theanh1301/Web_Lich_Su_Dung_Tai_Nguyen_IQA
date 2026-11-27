@@ -113,9 +113,22 @@ function readSheetData(sheet) {
 }
 
 function writeSheetData(sheet, dataList) {
-  if (!dataList || dataList.length === 0) return;
-  var headers = Object.keys(dataList[0]);
+  if (!sheet) return;
   sheet.clearContents();
+  if (!dataList || dataList.length === 0) return;
+
+  // Thu thập tất cả các cột từ mọi phần tử (tránh sót cột nếu phần tử đầu thiếu trường)
+  var headerSet = {};
+  var headers = [];
+  dataList.forEach(function(item) {
+    Object.keys(item).forEach(function(k) {
+      if (!headerSet[k]) {
+        headerSet[k] = true;
+        headers.push(k);
+      }
+    });
+  });
+
   sheet.appendRow(headers);
 
   var rows = [];
@@ -123,14 +136,17 @@ function writeSheetData(sheet, dataList) {
     var row = [];
     headers.forEach(function(h) {
       var val = item[h];
-      if (typeof val === 'object') val = JSON.stringify(val);
-      row.push(val !== undefined ? val : "");
+      if (val !== null && typeof val === 'object') val = JSON.stringify(val);
+      row.push(val !== undefined && val !== null ? String(val) : "");
     });
     rows.push(row);
   });
 
   if (rows.length > 0) {
-    sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+    var range = sheet.getRange(2, 1, rows.length, headers.length);
+    // Định dạng văn bản thuần (@) để Google Sheets không tự biến ngày/giờ thành kiểu Date sai lệch múi giờ
+    range.setNumberFormat('@');
+    range.setValues(rows);
   }
 }
 
