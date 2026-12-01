@@ -155,142 +155,166 @@ function updateServiceBanner() {
 
 // ---------------- Master Render: Điều phối Month View & Day View ----------------
 function renderCalendar() {
+    const monthContainer = document.getElementById('monthCalendarContainer');
+    const dayWrapper = document.getElementById('schedulerWrapper');
+
     if (appState.viewMode === 'MONTH') {
+        if (monthContainer) monthContainer.style.display = 'block';
+        if (dayWrapper) dayWrapper.style.display = 'none';
         renderMonthView();
     } else {
+        if (monthContainer) monthContainer.style.display = 'none';
+        if (dayWrapper) dayWrapper.style.display = 'block';
         renderDayView();
     }
 }
 
 // ==============================================================================
-// 1. CHẾ ĐỘ XEM CẢ THÁNG (MONTH TIMELINE MATRIX - ĐỦ 12 THÁNG)
+// 1. CHẾ ĐỘ XEM CẢ THÁNG (LỊCH 7 CỘT THỨ 2 -> CHỦ NHẬT TRÊN 1 MÀN HÌNH)
 // ==============================================================================
 function renderMonthView() {
-    const headerTrack = document.getElementById('columnsTrack');
-    const gridBody = document.getElementById('timelineBody');
-    const titleHeader = document.getElementById('resourceHeaderTitle');
-
-    headerTrack.innerHTML = '';
-    gridBody.innerHTML = '';
+    const container = document.getElementById('monthCalendarContainer');
+    if (!container) return;
+    container.innerHTML = '';
 
     const year = appState.selectedYear;
     const month = appState.selectedMonth; // 0-indexed
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    titleHeader.innerHTML = `<i class="fa-solid fa-cubes-stacked"></i> TÀI NGUYÊN / ĐỊA ĐIỂM (${daysInMonth} Ngày)`;
-
     const today = new Date();
     const isCurrentYearMonth = today.getFullYear() === year && today.getMonth() === month;
     const todayDate = today.getDate();
 
-    // 1. Render Header: Toàn bộ ngày trong tháng (1 đến 28/30/31)
-    for (let day = 1; day <= daysInMonth; day++) {
-        const cellDate = new Date(year, month, day);
-        const dowIndex = cellDate.getDay();
-        const dowText = DOW_NAMES[dowIndex];
-        const isWeekend = dowIndex === 0 || dowIndex === 6;
-        const isToday = isCurrentYearMonth && day === todayDate;
-
-        const cell = document.createElement('div');
-        cell.className = `day-header-cell ${isWeekend ? 'day-weekend' : ''} ${isToday ? 'day-today' : ''}`;
-        cell.style.width = `${CONFIG.MONTH_DAY_WIDTH}px`;
-        cell.innerHTML = `
-            <div class="day-header-dow">${dowText}</div>
-            <div class="day-header-num">${day < 10 ? '0' + day : day}</div>
-        `;
-        headerTrack.appendChild(cell);
+    // Tên bảng dịch vụ đang chọn để hiển thị trên tiêu đề
+    let serviceLabel = 'TẤT CẢ TÀI NGUYÊN';
+    if (appState.selectedService !== 'ALL') {
+        const selectedCat = appState.categories.find(c => c.id === appState.selectedService);
+        if (selectedCat) serviceLabel = selectedCat.name.toUpperCase();
     }
 
-    const totalWidthPx = daysInMonth * CONFIG.MONTH_DAY_WIDTH;
+    // 1. Banner Tiêu Đề Lịch Tháng
+    const banner = document.createElement('div');
+    banner.className = 'month-cal-banner';
+    banner.textContent = `LỊCH THÁNG ${String(month + 1).padStart(2, '0')}/${year} – ${serviceLabel}`;
+    container.appendChild(banner);
 
-    // 2. Lọc danh mục theo Bảng Dịch Vụ được chọn
-    const categoriesToRender = appState.selectedService === 'ALL'
-        ? appState.categories
-        : appState.categories.filter(c => c.id === appState.selectedService);
-
-    categoriesToRender.forEach(cat => {
-        const resourcesInCat = appState.resources.filter(r => r.categoryId === cat.id);
-        if (resourcesInCat.length === 0) return;
-
-        // Service Table Header Row
-        const groupRow = document.createElement('div');
-        groupRow.className = 'category-group-row';
-        groupRow.style.width = `calc(${CONFIG.RESOURCE_COL_WIDTH}px + ${totalWidthPx}px)`;
-        groupRow.innerHTML = `
-            <i class="fa-solid ${cat.icon || 'fa-cubes'}" style="color: ${cat.color || '#2563eb'}"></i>
-            <span>${cat.name.toUpperCase()} (${cat.catalogType || 'Tài nguyên'} - ${cat.quantity || '1'})</span>
-            <span style="font-weight: normal; font-size: 11.5px; color: #64748b; margin-left: auto;">
-                <i class="fa-solid fa-building"></i> ${cat.managingDept || 'Phòng phụ trách'}
-            </span>
-        `;
-        gridBody.appendChild(groupRow);
-
-        // Duyệt từng tài nguyên trong bảng dịch vụ
-        resourcesInCat.forEach(res => {
-            const row = document.createElement('div');
-            row.className = 'resource-row';
-            row.style.width = `calc(${CONFIG.RESOURCE_COL_WIDTH}px + ${totalWidthPx}px)`;
-
-            // Cột thông tin tài nguyên bên trái
-            const infoCell = document.createElement('div');
-            infoCell.className = 'resource-info-cell';
-            infoCell.innerHTML = `
-                <div class="resource-name" title="${res.name}">
-                    <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981"></span>
-                    ${res.name}
-                </div>
-                <div class="resource-meta">
-                    <span><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> ${res.location}</span>
-                </div>
-                <div class="resource-meta">
-                    <span><i class="fa-solid fa-circle-info"></i> ${res.capacity}</span>
-                </div>
-            `;
-            row.appendChild(infoCell);
-
-            // Cột các ngày trong tháng (Lưới tháng)
-            const daysTrack = document.createElement('div');
-            daysTrack.className = 'month-cells-track';
-            daysTrack.style.width = `${totalWidthPx}px`;
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const cellDate = new Date(year, month, day);
-                const dowIndex = cellDate.getDay();
-                const isWeekend = dowIndex === 0 || dowIndex === 6;
-                const isToday = isCurrentYearMonth && day === todayDate;
-
-                const dayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
-                const dayCell = document.createElement('div');
-                dayCell.className = `month-day-cell ${isWeekend ? 'day-weekend' : ''} ${isToday ? 'day-today' : ''}`;
-                dayCell.style.width = `${CONFIG.MONTH_DAY_WIDTH}px`;
-
-                // Tìm các booking của tài nguyên này trong ngày dayStr
-                const bookingsOnDay = appState.bookings.filter(b => (b.resourceId === res.id || (res.id === cat.id && b.resourceId === cat.id)) && b.date === dayStr && b.status !== 'REJECTED' && b.status !== 'CANCELLED');
-
-                bookingsOnDay.forEach(booking => {
-                    const chip = document.createElement('div');
-                    chip.className = `month-event-chip ${booking.status === 'PENDING' ? 'status-pending' : ''}`;
-                    chip.style.borderLeftColor = cat.color;
-                    chip.title = `${booking.startTime} - ${booking.endTime}: ${booking.title} (${booking.userName})`;
-                    chip.innerHTML = `
-                        <span class="event-time">${booking.startTime}</span>
-                        <span class="event-title">${booking.title}</span>
-                    `;
-                    chip.onclick = (e) => {
-                        e.stopPropagation();
-                        openBookingDetailModal(booking, cat);
-                    };
-                    dayCell.appendChild(chip);
-                });
-
-                daysTrack.appendChild(dayCell);
-            }
-
-            row.appendChild(daysTrack);
-            gridBody.appendChild(row);
-        });
+    // 2. Hàng Tiêu Đề Thứ 2 -> Chủ Nhật
+    const weekdaysRow = document.createElement('div');
+    weekdaysRow.className = 'month-cal-weekdays';
+    const weekdayNames = ['Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy', 'Chủ nhật'];
+    weekdayNames.forEach((name, idx) => {
+        const cell = document.createElement('div');
+        cell.className = `month-cal-weekday-cell ${idx >= 5 ? 'is-weekend' : ''}`;
+        cell.textContent = name;
+        weekdaysRow.appendChild(cell);
     });
+    container.appendChild(weekdaysRow);
+
+    // 3. Lưới 7 cột các ngày trong tháng (Thứ 2 đầu tuần)
+    const firstDow = new Date(year, month, 1).getDay(); // 0=CN, 1=T2 ... 6=T7
+    const startOffset = firstDow === 0 ? 6 : firstDow - 1;
+    const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+    // Danh sách resourceId hợp lệ theo bộ lọc đang chọn
+    const allowedResourceIds = new Set();
+    if (appState.selectedService !== 'ALL') {
+        allowedResourceIds.add(appState.selectedService);
+        appState.resources
+            .filter(r => r.categoryId === appState.selectedService)
+            .forEach(r => allowedResourceIds.add(r.id));
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'month-cal-grid';
+
+    for (let i = 0; i < totalCells; i++) {
+        const colIdx = i % 7; // 0..4 = T2..T6, 5=T7, 6=CN
+        const isWeekend = colIdx >= 5;
+        const dayNum = i - startOffset + 1;
+        const isValidDay = dayNum >= 1 && dayNum <= daysInMonth;
+
+        const cell = document.createElement('div');
+        cell.className = `month-cal-cell ${isWeekend ? 'is-weekend' : ''} ${!isValidDay ? 'is-empty' : ''}`;
+
+        if (!isValidDay) {
+            const emptyTop = document.createElement('div');
+            emptyTop.className = `month-cal-date-bar ${isWeekend ? 'is-weekend' : ''}`;
+            emptyTop.innerHTML = '&nbsp;';
+            cell.appendChild(emptyTop);
+
+            const emptyBody = document.createElement('div');
+            emptyBody.className = 'month-cal-events';
+            cell.appendChild(emptyBody);
+            grid.appendChild(cell);
+            continue;
+        }
+
+        const isToday = isCurrentYearMonth && dayNum === todayDate;
+        if (isToday) cell.classList.add('is-today');
+
+        const dayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        const dateDisplay = `${String(dayNum).padStart(2, '0')}/${String(month + 1).padStart(2, '0')}/${year}`;
+
+        // Dải ngày phía trên ô
+        const dateBar = document.createElement('div');
+        dateBar.className = `month-cal-date-bar ${isWeekend ? 'is-weekend' : ''} ${isToday ? 'is-today' : ''}`;
+        dateBar.title = `Nhấp để xem chi tiết theo giờ ngày ${dateDisplay}`;
+        dateBar.innerHTML = isToday
+            ? `<span>${dateDisplay}</span> <span class="today-pill">Hôm nay</span>`
+            : `<span>${dateDisplay}</span>`;
+        dateBar.onclick = () => {
+            appState.selectedDay = dayNum;
+            switchViewMode('DAY');
+        };
+        cell.appendChild(dateBar);
+
+        // Vùng hiển thị danh sách lịch đặt trong ngày
+        const eventsBox = document.createElement('div');
+        eventsBox.className = 'month-cal-events';
+
+        const bookingsOnDay = appState.bookings
+            .filter(b => {
+                if (b.date !== dayStr) return false;
+                if (b.status === 'REJECTED' || b.status === 'CANCELLED') return false;
+                if (appState.selectedService !== 'ALL' && !allowedResourceIds.has(b.resourceId)) return false;
+                return true;
+            })
+            .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+
+        bookingsOnDay.forEach(booking => {
+            const resObj = appState.resources.find(r => r.id === booking.resourceId);
+            const cat = appState.categories.find(c => c.id === booking.resourceId || (resObj && resObj.categoryId === c.id));
+            const resLabel = resObj ? resObj.name : (cat ? cat.name : '');
+            const accentColor = (cat && cat.color) ? cat.color : '#2563eb';
+
+            const item = document.createElement('div');
+            item.className = `month-cal-event ${booking.status === 'PENDING' ? 'is-pending' : ''}`;
+            item.style.borderLeftColor = accentColor;
+            item.title = `${booking.startTime} - ${booking.endTime}: ${booking.title}${resLabel ? ' [' + resLabel + ']' : ''} (${booking.userName})`;
+
+            const timeRange = (booking.startTime && booking.endTime) ? `(${booking.startTime} - ${booking.endTime})` : '';
+            const pendingTag = booking.status === 'PENDING' ? `<span class="pending-badge-mini">Chờ duyệt</span>` : '';
+            const resTag = (appState.selectedService === 'ALL' && resLabel)
+                ? `<div class="event-res-tag" style="color:${accentColor};"><i class="fa-solid fa-location-dot" style="font-size:9px;"></i> ${resLabel}</div>`
+                : '';
+
+            item.innerHTML = `
+                ${resTag}
+                <div class="event-main-title">${booking.title} ${pendingTag}</div>
+                ${timeRange ? `<div class="event-time-range">${timeRange}</div>` : ''}
+            `;
+            item.onclick = (e) => {
+                e.stopPropagation();
+                openBookingDetailModal(booking, cat);
+            };
+            eventsBox.appendChild(item);
+        });
+
+        cell.appendChild(eventsBox);
+        grid.appendChild(cell);
+    }
+
+    container.appendChild(grid);
 }
 
 // ==============================================================================

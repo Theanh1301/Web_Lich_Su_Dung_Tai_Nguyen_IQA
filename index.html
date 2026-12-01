@@ -117,7 +117,11 @@
 
         <!-- Timeline / Calendar Scheduler Container -->
         <div class="scheduler-card">
-            <div class="scheduler-wrapper" id="schedulerWrapper">
+            <!-- Chế độ xem Cả Tháng (7 cột Thứ 2 - Chủ nhật trên 1 màn hình) -->
+            <div id="monthCalendarContainer" class="month-cal-container"></div>
+
+            <!-- Chế độ xem Chi Tiết Ngày (Timeline theo giờ) -->
+            <div class="scheduler-wrapper" id="schedulerWrapper" style="display: none;">
                 <div class="timeline-table" id="timelineTable">
                     <!-- Hàng Tiêu Đề Cột (Ngày trong tháng hoặc Giờ trong ngày) -->
                     <div class="timeline-header-row" id="timelineHeaderRow">

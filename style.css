@@ -782,3 +782,205 @@ body {
     .toolbar-container { flex-direction: column; align-items: flex-start; }
     .form-row { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   MONTH CALENDAR GRID VIEW (7 CỘT THỨ 2 -> CHỦ NHẬT TRÊN 1 MÀN HÌNH)
+   ========================================================================== */
+.month-cal-container {
+    width: 100%;
+    background: #ffffff;
+}
+
+.month-cal-banner {
+    background: #134e6f;
+    color: #ffffff;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 11px 16px;
+    text-transform: uppercase;
+}
+
+.month-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-bottom: 2px solid #94a3b8;
+}
+
+.month-cal-weekday-cell {
+    background: #dcebf7;
+    color: #134e6f;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    padding: 9px 6px;
+    border-right: 1px solid #cbd5e1;
+}
+
+.month-cal-weekday-cell:last-child {
+    border-right: none;
+}
+
+.month-cal-weekday-cell.is-weekend {
+    background: #fde8e8;
+    color: #b91c1c;
+}
+
+.month-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month-cal-cell {
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    min-height: 106px;
+    background: #ffffff;
+    transition: background-color 0.15s ease;
+}
+
+.month-cal-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.month-cal-cell.is-weekend {
+    background: #fff9fa;
+}
+
+.month-cal-cell.is-empty {
+    background: #f8fafc;
+}
+
+.month-cal-cell.is-empty.is-weekend {
+    background: #fff5f6;
+}
+
+.month-cal-cell.is-today {
+    box-shadow: inset 0 0 0 2px #2563eb;
+}
+
+.month-cal-date-bar {
+    background: #eff6fb;
+    color: #134e6f;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.month-cal-date-bar:hover {
+    background: #dbeafe;
+}
+
+.month-cal-date-bar.is-weekend {
+    background: #fde8e8;
+    color: #b91c1c;
+}
+
+.month-cal-date-bar.is-weekend:hover {
+    background: #fecaca;
+}
+
+.month-cal-date-bar.is-today {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.month-cal-cell.is-empty .month-cal-date-bar {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.today-pill {
+    background: #ffffff;
+    color: #1d4ed8;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.month-cal-events {
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.month-cal-event {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #2563eb;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+    text-align: center;
+}
+
+.month-cal-event:hover {
+    background: #eff6ff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+    transform: translateY(-1px);
+}
+
+.month-cal-event.is-pending {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.event-res-tag {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.event-main-title {
+    font-weight: 600;
+    color: #0f172a;
+    word-break: break-word;
+}
+
+.event-time-range {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 500;
+    margin-top: 1px;
+}
+
+.pending-badge-mini {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+    margin-left: 3px;
+}
+
+@media (max-width: 1024px) {
+    .month-cal-container {
+        overflow-x: auto;
+    }
+    .month-cal-weekdays,
+    .month-cal-grid {
+        min-width: 780px;
+    }
+}
