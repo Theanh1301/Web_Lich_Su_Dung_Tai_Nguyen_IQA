@@ -1387,7 +1387,7 @@ const DataService = {
                         changed = true;
                     }
                 }
-                if (json.data.resources && json.data.resources.length > 0) {
+                if (Array.isArray(json.data.resources)) {
                     const nextRes = JSON.stringify(json.data.resources);
                     if (localStorage.getItem(STORAGE_KEYS.RESOURCES) !== nextRes) {
                         localStorage.setItem(STORAGE_KEYS.RESOURCES, nextRes);

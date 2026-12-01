@@ -74,6 +74,10 @@ function populateServiceDropdown() {
         opt.textContent = `${cat.name} (${count})`;
         select.appendChild(opt);
     });
+
+    if (appState.selectedService && Array.from(select.options).some(o => o.value === appState.selectedService)) {
+        select.value = appState.selectedService;
+    }
 }
 
 function escapeHtml(str) {
