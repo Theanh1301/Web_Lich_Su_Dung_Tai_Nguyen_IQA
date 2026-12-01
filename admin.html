@@ -2135,7 +2135,13 @@
             const tbody = document.getElementById('approvalsTableBody');
             tbody.innerHTML = '';
             const isViewer = currentAdminUser && currentAdminUser.role === 'VIEWER';
-            const pendingList = bookings.filter(b => b.status === 'PENDING');
+            const pendingList = bookings
+                .filter(b => b.status === 'PENDING')
+                .sort((a, b) => {
+                    const dateDiff = (a.date || '').localeCompare(b.date || '');
+                    if (dateDiff !== 0) return dateDiff;
+                    return (a.startTime || '').localeCompare(b.startTime || '');
+                });
             document.getElementById('pendingBadge').textContent = pendingList.length;
 
             if (pendingList.length === 0) {
@@ -2176,10 +2182,16 @@
                     ? `<div style="font-size: 12px; line-height: 1.5;">${detailItems.join('')}</div>`
                     : `<span style="color:#94a3b8; font-style:italic; font-size:12px;">(Không có)</span>`;
 
+                let dateDisplay = b.date || '-';
+                if (b.date && b.date.includes('-')) {
+                    const parts = b.date.split('-');
+                    if (parts.length === 3) dateDisplay = `${parts[2]}/${parts[1]}/${parts[0]}`;
+                }
+
                 tr.innerHTML = `
                     <td style="font-weight: 600;">${escapeHtml(b.title)}</td>
                     <td><span class="user-role-tag role-editor">${escapeHtml(resName)}</span></td>
-                    <td>${b.startTime} - ${b.endTime} (${b.date})</td>
+                    <td>${escapeHtml(b.startTime)} - ${escapeHtml(b.endTime)} (${escapeHtml(dateDisplay)})</td>
                     <td>${escapeHtml(b.userName)} (${escapeHtml(b.userId)})</td>
                     <td style="font-size: 12px; color:#64748b;">${detailHtml}</td>
                     <td style="text-align: right; white-space: nowrap;">${actionHtml}</td>
