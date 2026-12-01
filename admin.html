@@ -833,8 +833,8 @@
                     <div class="form-group">
                         <label class="form-label">Vai Trò (Phân Quyền) <span class="required">*</span></label>
                         <select id="newWhRole" class="form-control" required>
-                            <option value="VIEWER">VIEWER (Người xem - Chỉ được xem lịch)</option>
-                            <option value="EDITOR" selected>EDITOR (Người sửa - Đặt và sửa lịch của mình)</option>
+                            <option value="VIEWER">VIEWER (Người phân bổ tài nguyên - Quản lý lịch & tài nguyên)</option>
+                            <option value="EDITOR" selected>EDITOR (Người duyệt - Duyệt yêu cầu & quản lý lịch)</option>
                             <option value="ADMIN">ADMIN (Quản trị viên - Toàn quyền hệ thống)</option>
                         </select>
                     </div>
@@ -975,13 +975,15 @@
 
                 const badge = document.getElementById('currentAdminRoleBadge');
                 if (badge) {
-                    badge.textContent = authUser.role;
                     if (authUser.role === 'ADMIN') {
+                        badge.textContent = 'ADMIN';
                         badge.style.background = '#2563eb';
                     } else if (authUser.role === 'EDITOR') {
+                        badge.textContent = 'EDITOR (Người duyệt)';
                         badge.style.background = '#059669';
                     } else {
-                        badge.style.background = '#64748b';
+                        badge.textContent = 'VIEWER (Phân bổ)';
+                        badge.style.background = '#0284c7';
                     }
                 }
 
@@ -1019,7 +1021,7 @@
                 if (btnAddResource) btnAddResource.style.display = 'inline-flex';
                 if (btnAddCategory) btnAddCategory.style.display = 'inline-flex';
             } else if (role === 'EDITOR') {
-                // Chỉ xem và sửa được ở 3 mục: Quản lý tài nguyên, Tài nguyên, Phê duyệt
+                // Người duyệt: xem, thêm, sửa ở Quản lý lịch dùng, Danh mục tài nguyên và duyệt/từ chối ở Phê duyệt
                 if (navTabWhitelist) navTabWhitelist.style.display = 'none';
                 if (navTabSheets) navTabSheets.style.display = 'none';
                 if (btnAddBooking) btnAddBooking.style.display = 'inline-flex';
@@ -1031,13 +1033,12 @@
                     switchAdminTab('tabResources');
                 }
             } else if (role === 'VIEWER') {
-                // Chỉ có chức năng xem ở 3 mục: Quản lý tài nguyên, Tài nguyên, Phê duyệt
-                // Không có chức năng thêm, sửa, xóa
+                // Người phân bổ tài nguyên: thêm, sửa, xóa ở Quản lý lịch dùng & Danh mục tài nguyên; chỉ xem ở Phê duyệt
                 if (navTabWhitelist) navTabWhitelist.style.display = 'none';
                 if (navTabSheets) navTabSheets.style.display = 'none';
-                if (btnAddBooking) btnAddBooking.style.display = 'none';
-                if (btnAddResource) btnAddResource.style.display = 'none';
-                if (btnAddCategory) btnAddCategory.style.display = 'none';
+                if (btnAddBooking) btnAddBooking.style.display = 'inline-flex';
+                if (btnAddResource) btnAddResource.style.display = 'inline-flex';
+                if (btnAddCategory) btnAddCategory.style.display = 'inline-flex';
 
                 const activePane = document.querySelector('.admin-tab-pane[style*="display: block"]');
                 if (activePane && (activePane.id === 'tabWhitelist' || activePane.id === 'tabSheets')) {
@@ -1403,14 +1404,12 @@
                     if (extra) noteText = extra;
                 }
 
-                const isAdmin = currentAdminUser && currentAdminUser.role === 'ADMIN';
-                const actionHtml = isViewer
-                    ? `<span style="color:#94a3b8; font-size:12px; font-weight:500;"><i class="fa-solid fa-eye"></i> Chỉ xem</span>`
-                    : `<div style="display:inline-flex; gap:6px; align-items:center;">
+                const canDelete = currentAdminUser && (currentAdminUser.role === 'ADMIN' || currentAdminUser.role === 'VIEWER');
+                const actionHtml = `<div style="display:inline-flex; gap:6px; align-items:center;">
                            <button class="btn btn-secondary btn-icon" style="color: #2563eb;" onclick="openEditBookingModal('${b.id}')" title="Sửa lịch đăng ký sử dụng">
                                <i class="fa-solid fa-pen-to-square"></i>
                            </button>
-                           ${isAdmin ? `
+                           ${canDelete ? `
                            <button class="btn btn-secondary btn-icon" style="color: #ef4444;" onclick="deleteBooking('${b.id}')" title="Xóa lịch đăng ký sử dụng">
                                <i class="fa-solid fa-trash-can"></i>
                            </button>` : ''}
@@ -1564,11 +1563,6 @@
         }
 
         function openAddBookingModal(preselectedResourceId = null) {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép thêm lịch dùng!', 'error');
-                return;
-            }
-
             populateResourceDropdown('bookingResourceSelect', preselectedResourceId);
 
             // Default date to today
@@ -1594,10 +1588,6 @@
 
         function handleAddBooking(e) {
             e.preventDefault();
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép thêm lịch dùng!', 'error');
-                return;
-            }
 
             const resourceId = document.getElementById('bookingResourceSelect').value;
             const title = document.getElementById('bookingTitle').value.trim();
@@ -1659,10 +1649,6 @@
         }
 
         function openEditBookingModal(bookingId) {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép sửa lịch dùng!', 'error');
-                return;
-            }
             const b = bookings.find(x => x.id === bookingId);
             if (!b) {
                 showToast('Không tìm thấy lịch sử dụng cần sửa!', 'error');
@@ -1701,10 +1687,6 @@
 
         function handleEditBooking(e) {
             e.preventDefault();
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép sửa lịch dùng!', 'error');
-                return;
-            }
 
             const bookingId = document.getElementById('editBookingId').value;
             const b = bookings.find(x => x.id === bookingId);
@@ -1766,8 +1748,8 @@
         }
 
         function deleteBooking(bookingId) {
-            if (currentAdminUser && currentAdminUser.role !== 'ADMIN') {
-                showToast('Chỉ Quản trị viên (ADMIN) mới có quyền xóa lịch dùng!', 'error');
+            if (currentAdminUser && currentAdminUser.role !== 'ADMIN' && currentAdminUser.role !== 'VIEWER') {
+                showToast('Chỉ Quản trị viên (ADMIN) hoặc Người phân bổ tài nguyên (VIEWER) mới có quyền xóa lịch dùng!', 'error');
                 return;
             }
             const b = bookings.find(x => x.id === bookingId);
@@ -1781,10 +1763,6 @@
         }
 
         function openAddResourceModal() {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép thêm mới!', 'error');
-                return;
-            }
             const select = document.getElementById('newResCategory');
             select.innerHTML = '';
             categories.forEach(c => {
@@ -1798,10 +1776,6 @@
 
         function handleAddResource(e) {
             e.preventDefault();
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép thêm mới!', 'error');
-                return;
-            }
             const newRes = {
                 id: 'res_' + Date.now(),
                 categoryId: document.getElementById('newResCategory').value,
@@ -1819,10 +1793,6 @@
         }
 
         function openEditResourceModal(resId) {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép sửa!', 'error');
-                return;
-            }
             const res = resources.find(r => r.id === resId);
             if (!res) return;
 
@@ -1848,10 +1818,6 @@
 
         function handleEditResource(e) {
             e.preventDefault();
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép sửa!', 'error');
-                return;
-            }
 
             const resId = document.getElementById('editResId').value;
             const res = resources.find(r => r.id === resId);
@@ -1873,8 +1839,8 @@
         }
 
         function deleteResource(resId) {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép xóa!', 'error');
+            if (currentAdminUser && currentAdminUser.role !== 'ADMIN' && currentAdminUser.role !== 'VIEWER') {
+                showToast('Chỉ Quản trị viên (ADMIN) hoặc Người phân bổ tài nguyên (VIEWER) mới có quyền xóa!', 'error');
                 return;
             }
             if (!confirm('Bạn có chắc chắn muốn xóa tài nguyên này khỏi bảng Sheet?')) return;
@@ -1897,17 +1863,15 @@
                 const dept = cat.managingDept || cat.approverRole || (cat.name === 'Phòng Máy' ? 'Phòng CNTT & Khảo thí' : (cat.name === 'Phòng Họp' ? 'Phòng Hành chính - Quản trị' : 'Ban Hành chính / Đội xe'));
                 const desc = cat.description || (cat.name === 'Phòng Máy' ? 'Hệ thống phòng máy tính trạm và máy chủ phục vụ thi và đào tạo tại XT và HL.' : (cat.name === 'Phòng Họp' ? 'Phòng họp hội nghị tiêu chuẩn trang bị màn hình, micro và hội nghị trực tuyến.' : (cat.name === 'Xe Công Vụ' ? 'Xe 7 chỗ Ford Everest và Xe 4 chỗ Toyota Vios phục vụ công tác.' : '-')));
 
-                const isAdmin = currentAdminUser && currentAdminUser.role === 'ADMIN';
-                const actionHtml = isViewer
-                    ? `<span style="color:#94a3b8; font-size:12px; font-weight:500;"><i class="fa-solid fa-eye"></i> Chỉ xem</span>`
-                    : `<div style="display:inline-flex; gap:6px; align-items:center;">
+                const canDelete = currentAdminUser && (currentAdminUser.role === 'ADMIN' || currentAdminUser.role === 'VIEWER');
+                const actionHtml = `<div style="display:inline-flex; gap:6px; align-items:center;">
                            <button class="btn btn-secondary btn-icon" style="color: #059669;" onclick="openAddBookingModal('${cat.id}')" title="Thêm lịch dùng cho tài nguyên này">
                                <i class="fa-solid fa-calendar-plus"></i>
                            </button>
                            <button class="btn btn-secondary btn-icon" style="color: #2563eb;" onclick="openEditCategoryModal('${cat.id}')" title="Sửa thông tin tài nguyên">
                                <i class="fa-solid fa-pen-to-square"></i>
                            </button>
-                           ${isAdmin ? `
+                           ${canDelete ? `
                            <button class="btn btn-secondary btn-icon" style="color: #ef4444;" onclick="deleteCategory('${cat.id}')" title="Xóa tài nguyên">
                                <i class="fa-solid fa-trash-can"></i>
                            </button>` : ''}
@@ -1928,10 +1892,6 @@
         }
 
         function openAddCategoryModal() {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép thêm mới!', 'error');
-                return;
-            }
             document.getElementById('newCatName').value = '';
             document.getElementById('newCatCatalogType').value = '';
             document.getElementById('newCatQuantity').value = '';
@@ -1953,10 +1913,6 @@
 
         function handleAddCategory(e) {
             e.preventDefault();
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép thêm mới!', 'error');
-                return;
-            }
             const name = document.getElementById('newCatName').value.trim();
             const catalogType = document.getElementById('newCatCatalogType').value.trim();
             const quantity = document.getElementById('newCatQuantity').value.trim();
@@ -2005,10 +1961,6 @@
         }
 
         function openEditCategoryModal(catId) {
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép sửa!', 'error');
-                return;
-            }
             const cat = categories.find(c => c.id === catId);
             if (!cat) return;
 
@@ -2040,10 +1992,6 @@
 
         function handleEditCategory(e) {
             e.preventDefault();
-            if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép sửa!', 'error');
-                return;
-            }
 
             const catId = document.getElementById('editCatId').value;
             const cat = categories.find(c => c.id === catId);
@@ -2077,8 +2025,8 @@
         }
 
         function deleteCategory(catId) {
-            if (currentAdminUser && currentAdminUser.role !== 'ADMIN') {
-                showToast('Chỉ Quản trị viên (ADMIN) mới có quyền xóa tài nguyên!', 'error');
+            if (currentAdminUser && currentAdminUser.role !== 'ADMIN' && currentAdminUser.role !== 'VIEWER') {
+                showToast('Chỉ Quản trị viên (ADMIN) hoặc Người phân bổ tài nguyên (VIEWER) mới có quyền xóa tài nguyên!', 'error');
                 return;
             }
             if (!confirm('Bạn có chắc chắn muốn xóa tài nguyên này khỏi bảng Sheet?')) return;
@@ -2100,8 +2048,8 @@
                     <td>${u.department}</td>
                     <td>
                         <select class="form-control" style="padding: 4px 8px; width: auto;" onchange="updateUserRole('${u.email}', this.value)">
-                            <option value="VIEWER" ${u.role === 'VIEWER' ? 'selected' : ''}>VIEWER (Chỉ xem)</option>
-                            <option value="EDITOR" ${u.role === 'EDITOR' ? 'selected' : ''}>EDITOR (Người sửa/đặt)</option>
+                            <option value="VIEWER" ${u.role === 'VIEWER' ? 'selected' : ''}>VIEWER (Người phân bổ tài nguyên)</option>
+                            <option value="EDITOR" ${u.role === 'EDITOR' ? 'selected' : ''}>EDITOR (Người duyệt)</option>
                             <option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>ADMIN (Quản trị viên)</option>
                         </select>
                     </td>
@@ -2242,7 +2190,7 @@
 
         function approveBooking(bookingId) {
             if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép duyệt yêu cầu!', 'error');
+                showToast('Tài khoản Người phân bổ tài nguyên (VIEWER) chỉ có quyền xem ở mục Phê duyệt!', 'error');
                 return;
             }
             const b = bookings.find(x => x.id === bookingId);
@@ -2256,7 +2204,7 @@
 
         function rejectBooking(bookingId) {
             if (currentAdminUser && currentAdminUser.role === 'VIEWER') {
-                showToast('Tài khoản Viewer chỉ có quyền xem, không được phép từ chối!', 'error');
+                showToast('Tài khoản Người phân bổ tài nguyên (VIEWER) chỉ có quyền xem ở mục Phê duyệt!', 'error');
                 return;
             }
             const b = bookings.find(x => x.id === bookingId);
