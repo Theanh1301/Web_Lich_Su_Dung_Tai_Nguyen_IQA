@@ -1083,7 +1083,15 @@ const DataService = {
         const isFileProtocol = window.location.protocol === 'file:';
         const isWebHosting = isHttps || (!isLocalhost && !isFileProtocol);
 
-        // Trên môi trường Web Hosting (GitHub Pages): không có endpoint /api/status cục bộ
+        // 1. Đồng bộ thời gian thực qua Google Sheets (cho mọi thiết bị trên GitHub Pages / Web)
+        setInterval(async () => {
+            const sheetUrl = this.getGoogleSheetUrl();
+            if (sheetUrl && sheetUrl.startsWith('http')) {
+                await this.fetchFromGoogleSheet(sheetUrl, true);
+            }
+        }, 20000);
+
+        // 2. Đồng bộ máy chủ nội bộ (chỉ chạy ở môi trường Local / Desktop)
         if (isWebHosting) return;
 
         setInterval(async () => {
@@ -1119,15 +1127,9 @@ const DataService = {
                 bookings: this.getBookings()
             };
             localStorage.setItem(STORAGE_KEYS.AUTO_BACKUP, JSON.stringify(snapshot));
-            
-            // TỰ ĐỘNG GHI TỨC THÌ VÀO FILE TRÊN Ổ CỨNG
-            this.syncToFileInstantly();
 
-            // Nếu có cài đặt Google Sheet URL -> Bắn đồng bộ ngầm
-            const sheetUrl = this.getGoogleSheetUrl();
-            if (sheetUrl && sheetUrl.startsWith('http')) {
-                this.pushToGoogleSheetAsync(sheetUrl, snapshot);
-            }
+            // TỰ ĐỘNG GHI TỨC THÌ VÀO FILE TRÊN Ổ CỨNG & GOOGLE SHEETS
+            this.syncToFileInstantly();
         } catch (e) {
             console.warn('Auto backup notice:', e);
         }
@@ -1185,6 +1187,7 @@ const DataService = {
         const fullData = {
             updatedAt: newTimestamp,
             version: "1.0",
+            googleSheetUrl: this.getGoogleSheetUrl(),
             whitelist: this.getWhitelist(),
             categories: this.getCategories(),
             resources: this.getResources(),
@@ -1362,29 +1365,47 @@ const DataService = {
         }
     },
 
-    async fetchFromGoogleSheet(sheetUrl) {
+    async fetchFromGoogleSheet(sheetUrl, onlyNotifyIfChanged = false) {
         try {
-            const res = await fetch(sheetUrl);
+            const sep = sheetUrl.includes('?') ? '&' : '?';
+            const res = await fetch(`${sheetUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
             const json = await res.json();
             if (json && json.status === 'success' && json.data) {
-                // Nhận dữ liệu từ Google Sheet và chuẩn hóa trước khi lưu vào hệ thống
+                let changed = false;
+
                 if (json.data.whitelist && json.data.whitelist.length > 0) {
-                    localStorage.setItem(STORAGE_KEYS.WHITELIST, JSON.stringify(json.data.whitelist));
+                    const nextWh = JSON.stringify(json.data.whitelist);
+                    if (localStorage.getItem(STORAGE_KEYS.WHITELIST) !== nextWh) {
+                        localStorage.setItem(STORAGE_KEYS.WHITELIST, nextWh);
+                        changed = true;
+                    }
                 }
                 if (json.data.categories && json.data.categories.length > 0) {
-                    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(this.normalizeCategories(json.data.categories)));
+                    const nextCat = JSON.stringify(this.normalizeCategories(json.data.categories));
+                    if (localStorage.getItem(STORAGE_KEYS.CATEGORIES) !== nextCat) {
+                        localStorage.setItem(STORAGE_KEYS.CATEGORIES, nextCat);
+                        changed = true;
+                    }
                 }
                 if (json.data.resources && json.data.resources.length > 0) {
-                    localStorage.setItem(STORAGE_KEYS.RESOURCES, JSON.stringify(json.data.resources));
+                    const nextRes = JSON.stringify(json.data.resources);
+                    if (localStorage.getItem(STORAGE_KEYS.RESOURCES) !== nextRes) {
+                        localStorage.setItem(STORAGE_KEYS.RESOURCES, nextRes);
+                        changed = true;
+                    }
                 }
                 if (json.data.bookings) {
-                    localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(this.normalizeBookings(json.data.bookings)));
+                    const nextBk = JSON.stringify(this.normalizeBookings(json.data.bookings));
+                    if (localStorage.getItem(STORAGE_KEYS.BOOKINGS) !== nextBk) {
+                        localStorage.setItem(STORAGE_KEYS.BOOKINGS, nextBk);
+                        changed = true;
+                    }
                 }
                 localStorage.setItem('weblich_sheet_file_timestamp', new Date().toISOString());
-                if (typeof window.onExternalDataUpdate === 'function') {
+                if ((!onlyNotifyIfChanged || changed) && typeof window.onExternalDataUpdate === 'function') {
                     window.onExternalDataUpdate();
                 }
-                return { success: true };
+                return { success: true, changed };
             }
             return { success: false, error: 'Phản hồi từ Google Sheet không đúng định dạng.' };
         } catch (e) {

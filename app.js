@@ -76,12 +76,31 @@ function populateServiceDropdown() {
     });
 }
 
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function syncMonthYearSelectors() {
     const monthSel = document.getElementById('monthSelector');
     const yearSel = document.getElementById('yearSelector');
 
     if (monthSel) monthSel.value = appState.selectedMonth;
-    if (yearSel) yearSel.value = appState.selectedYear;
+    if (yearSel) {
+        const yStr = String(appState.selectedYear);
+        if (!Array.from(yearSel.options).some(o => o.value === yStr)) {
+            const opt = document.createElement('option');
+            opt.value = yStr;
+            opt.textContent = `Năm ${yStr}`;
+            yearSel.appendChild(opt);
+        }
+        yearSel.value = yStr;
+    }
 }
 
 function onMonthChange(monthVal) {
@@ -292,15 +311,15 @@ function renderMonthView() {
             item.style.borderLeftColor = accentColor;
             item.title = `${booking.startTime} - ${booking.endTime}: ${booking.title}${resLabel ? ' [' + resLabel + ']' : ''} (${booking.userName})`;
 
-            const timeRange = (booking.startTime && booking.endTime) ? `(${booking.startTime} - ${booking.endTime})` : '';
+            const timeRange = (booking.startTime && booking.endTime) ? `(${escapeHtml(booking.startTime)} - ${escapeHtml(booking.endTime)})` : '';
             const pendingTag = booking.status === 'PENDING' ? `<span class="pending-badge-mini">Chờ duyệt</span>` : '';
             const resTag = (appState.selectedService === 'ALL' && resLabel)
-                ? `<div class="event-res-tag" style="color:${accentColor};"><i class="fa-solid fa-location-dot" style="font-size:9px;"></i> ${resLabel}</div>`
+                ? `<div class="event-res-tag" style="color:${accentColor};"><i class="fa-solid fa-location-dot" style="font-size:9px;"></i> ${escapeHtml(resLabel)}</div>`
                 : '';
 
             item.innerHTML = `
                 ${resTag}
-                <div class="event-main-title">${booking.title} ${pendingTag}</div>
+                <div class="event-main-title">${escapeHtml(booking.title)} ${pendingTag}</div>
                 ${timeRange ? `<div class="event-time-range">${timeRange}</div>` : ''}
             `;
             item.onclick = (e) => {
@@ -386,7 +405,12 @@ function renderDayView() {
             slotsTrack.className = 'slots-track';
             slotsTrack.style.width = `${totalWidthPx}px`;
 
-            const resBookings = appState.bookings.filter(b => (b.resourceId === res.id || (res.id === cat.id && b.resourceId === cat.id)) && b.date === dateStr);
+            const resBookings = appState.bookings.filter(b =>
+                (b.resourceId === res.id || (res.id === cat.id && b.resourceId === cat.id)) &&
+                b.date === dateStr &&
+                b.status !== 'REJECTED' &&
+                b.status !== 'CANCELLED'
+            );
             resBookings.forEach(booking => {
                 const block = createDayBookingBlock(booking, cat);
                 if (block) slotsTrack.appendChild(block);
@@ -399,8 +423,12 @@ function renderDayView() {
 }
 
 function createDayBookingBlock(booking, category) {
+    if (!booking.startTime || !booking.endTime || !booking.startTime.includes(':') || !booking.endTime.includes(':')) {
+        return null;
+    }
     const [startH, startM] = booking.startTime.split(':').map(Number);
     const [endH, endM] = booking.endTime.split(':').map(Number);
+    if (isNaN(startH) || isNaN(startM) || isNaN(endH) || isNaN(endM)) return null;
 
     const startDecimal = startH + (startM / 60);
     const endDecimal = endH + (endM / 60);
@@ -417,12 +445,12 @@ function createDayBookingBlock(booking, category) {
     block.className = `booking-block ${booking.status === 'PENDING' ? 'status-pending' : ''}`;
     block.style.left = `${left + 2}px`;
     block.style.width = `${width - 4}px`;
-    block.style.borderLeftColor = category.color;
+    block.style.borderLeftColor = (category && category.color) ? category.color : '#2563eb';
     block.innerHTML = `
         <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            ${booking.status === 'PENDING' ? '[Chờ duyệt] ' : ''}${booking.title}
+            ${booking.status === 'PENDING' ? '[Chờ duyệt] ' : ''}${escapeHtml(booking.title)}
         </div>
-        <div style="font-size:11px; opacity:0.85;">${booking.startTime} - ${booking.endTime} • ${booking.userName}</div>
+        <div style="font-size:11px; opacity:0.85;">${escapeHtml(booking.startTime)} - ${escapeHtml(booking.endTime)} • ${escapeHtml(booking.userName)}</div>
     `;
 
     block.onclick = (e) => {
@@ -433,147 +461,6 @@ function createDayBookingBlock(booking, category) {
     return block;
 }
 
-// ---------------- Modal: Đặt Lịch Mới ----------------
-function openBookingModal(resourceId, defaultStart = '08:30', defaultEnd = '11:30', defaultDate = '') {
-    const modal = document.getElementById('bookingModal');
-    const form = document.getElementById('bookingForm');
-    form.reset();
-
-    const resourceSelect = document.getElementById('bookingResourceSelect');
-    resourceSelect.innerHTML = '';
-
-    appState.resources.forEach(r => {
-        const cat = appState.categories.find(c => c.id === r.categoryId);
-        const opt = document.createElement('option');
-        opt.value = r.id;
-        opt.textContent = `[${cat ? cat.name : 'Khác'}] ${r.name}`;
-        if (r.id === resourceId) opt.selected = true;
-        resourceSelect.appendChild(opt);
-    });
-
-    const chosenDate = defaultDate || `${appState.selectedYear}-${String(appState.selectedMonth + 1).padStart(2, '0')}-${String(appState.selectedDay).padStart(2, '0')}`;
-    document.getElementById('bookingDate').value = chosenDate;
-    document.getElementById('bookingStartTime').value = defaultStart;
-    document.getElementById('bookingEndTime').value = defaultEnd;
-
-    renderDynamicFormFields(resourceSelect.value);
-    resourceSelect.onchange = () => renderDynamicFormFields(resourceSelect.value);
-
-    modal.classList.add('active');
-}
-
-function renderDynamicFormFields(resourceId) {
-    const container = document.getElementById('dynamicFieldsContainer');
-    container.innerHTML = '';
-
-    const resource = appState.resources.find(r => r.id === resourceId);
-    if (!resource) return;
-
-    const category = appState.categories.find(c => c.id === resource.categoryId);
-    if (!category || !category.fields) return;
-
-    category.fields.forEach(f => {
-        const group = document.createElement('div');
-        group.className = 'form-group';
-
-        const label = document.createElement('label');
-        label.className = 'form-label';
-        label.innerHTML = `${f.label} ${f.required ? '<span class="required">*</span>' : ''}`;
-        group.appendChild(label);
-
-        if (f.type === 'select') {
-            const select = document.createElement('select');
-            select.name = `dynamic_${f.id}`;
-            select.className = 'form-control';
-            f.options.forEach(opt => {
-                const optEl = document.createElement('option');
-                optEl.value = opt;
-                optEl.textContent = opt;
-                select.appendChild(optEl);
-            });
-            group.appendChild(select);
-        } else if (f.type === 'checkbox-group') {
-            const boxContainer = document.createElement('div');
-            boxContainer.className = 'checkbox-group';
-            f.options.forEach(opt => {
-                const item = document.createElement('label');
-                item.className = 'checkbox-item';
-                item.innerHTML = `<input type="checkbox" name="dynamic_${f.id}" value="${opt}"> ${opt}`;
-                boxContainer.appendChild(item);
-            });
-            group.appendChild(boxContainer);
-        } else {
-            const input = document.createElement('input');
-            input.type = f.type || 'text';
-            input.name = `dynamic_${f.id}`;
-            input.className = 'form-control';
-            if (f.placeholder) input.placeholder = f.placeholder;
-            if (f.default) input.value = f.default;
-            if (f.required) input.required = true;
-            group.appendChild(input);
-        }
-
-        container.appendChild(group);
-    });
-}
-
-function handleBookingSubmit(e) {
-    e.preventDefault();
-
-    const resourceId = document.getElementById('bookingResourceSelect').value;
-    const title = document.getElementById('bookingTitle').value.trim();
-    const date = document.getElementById('bookingDate').value;
-    const startTime = document.getElementById('bookingStartTime').value;
-    const endTime = document.getElementById('bookingEndTime').value;
-
-    if (startTime >= endTime) {
-        showToast('Giờ kết thúc phải lớn hơn giờ bắt đầu!', 'error');
-        return;
-    }
-
-    // Kiểm tra chống trùng lịch
-    const hasOverlap = appState.bookings.some(b => {
-        if (b.resourceId !== resourceId || b.date !== date || b.status === 'REJECTED' || b.status === 'CANCELLED') {
-            return false;
-        }
-        return (startTime < b.endTime) && (endTime > b.startTime);
-    });
-
-    if (hasOverlap) {
-        showToast('Khung giờ này đã có người đặt trước! Vui lòng chọn giờ khác.', 'error');
-        return;
-    }
-
-    const resource = appState.resources.find(r => r.id === resourceId);
-    const category = appState.categories.find(c => c.id === resource.categoryId);
-    const initialStatus = category.requiresApproval ? 'PENDING' : 'APPROVED';
-
-    const newBooking = {
-        id: 'book_' + Date.now(),
-        resourceId,
-        userId: appState.currentUser ? appState.currentUser.email : 'canbo@company.vn',
-        userName: appState.currentUser ? appState.currentUser.fullName : 'Cán bộ Viện',
-        title,
-        date,
-        startTime,
-        endTime,
-        status: initialStatus,
-        details: {}
-    };
-
-    appState.bookings.push(newBooking);
-    DataService.saveBookings(appState.bookings);
-
-    closeModal('bookingModal');
-    renderCalendar();
-
-    if (initialStatus === 'PENDING') {
-        showToast(`Đã gửi yêu cầu! Đang chờ ${category.approverRole} phê duyệt.`, 'info');
-    } else {
-        showToast('Đặt lịch thành công!', 'success');
-    }
-}
-
 // ---------------- Modal: Chi Tiết Lịch ----------------
 function openBookingDetailModal(booking, category) {
     const modal = document.getElementById('bookingDetailModal');
@@ -581,26 +468,39 @@ function openBookingDetailModal(booking, category) {
     const resource = appState.resources.find(r => r.id === booking.resourceId) || appState.categories.find(c => c.id === booking.resourceId);
 
     let detailsHtml = '';
-    if (booking.details) {
+    if (booking.notes && booking.notes.trim()) {
+        detailsHtml += `<tr><td style="color:#64748b; padding:4px 0;">Ghi chú:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${escapeHtml(booking.notes)}</td></tr>`;
+    }
+    if (booking.details && typeof booking.details === 'object') {
         for (const [key, val] of Object.entries(booking.details)) {
+            if (key === 'Ghi chú' && booking.notes) continue;
             const displayVal = Array.isArray(val) ? val.join(', ') : val;
-            detailsHtml += `<tr><td style="color:#64748b; padding:4px 0;">${key}:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${displayVal || '-'}</td></tr>`;
+            if (displayVal !== undefined && displayVal !== null && displayVal !== '') {
+                detailsHtml += `<tr><td style="color:#64748b; padding:4px 0;">${escapeHtml(key)}:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${escapeHtml(displayVal)}</td></tr>`;
+            }
         }
     }
 
+    const statusBadgeStyle = booking.status === 'APPROVED'
+        ? 'background:#dbeafe; color:#1e40af;'
+        : (booking.status === 'PENDING' ? 'background:#fef3c7; color:#92400e;' : 'background:#fee2e2; color:#991b1b;');
+    const statusText = booking.status === 'APPROVED'
+        ? 'ĐÃ DUYỆT'
+        : (booking.status === 'PENDING' ? 'CHỜ DUYỆT' : (booking.status === 'REJECTED' ? 'TỪ CHỐI' : 'ĐÃ HỦY'));
+
     content.innerHTML = `
         <div style="margin-bottom: 16px;">
-            <span style="font-size: 11px; font-weight:700; padding:2px 8px; border-radius:4px; ${booking.status === 'APPROVED' ? 'background:#dbeafe; color:#1e40af;' : 'background:#fef3c7; color:#92400e;'}">
-                ${booking.status === 'APPROVED' ? 'ĐÃ DUYỆT' : 'CHỜ DUYỆT'}
+            <span style="font-size: 11px; font-weight:700; padding:2px 8px; border-radius:4px; ${statusBadgeStyle}">
+                ${statusText}
             </span>
-            <h3 style="font-size: 16.5px; font-weight:700; margin-top: 8px; color: #0f172a;">${booking.title}</h3>
+            <h3 style="font-size: 16.5px; font-weight:700; margin-top: 8px; color: #0f172a;">${escapeHtml(booking.title)}</h3>
         </div>
 
         <table style="width: 100%; font-size: 13.5px; border-collapse: collapse; margin-bottom: 16px;">
-            <tr><td style="color:#64748b; width:130px; padding:4px 0;">Tài nguyên:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${resource ? resource.name : '-'}</td></tr>
-            <tr><td style="color:#64748b; padding:4px 0;">Địa điểm:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${resource ? resource.location : '-'}</td></tr>
-            <tr><td style="color:#64748b; padding:4px 0;">Thời gian:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${booking.startTime} - ${booking.endTime} (Ngày ${booking.date})</td></tr>
-            <tr><td style="color:#64748b; padding:4px 0;">Người đặt:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${booking.userName}</td></tr>
+            <tr><td style="color:#64748b; width:130px; padding:4px 0;">Tài nguyên:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${escapeHtml(resource ? resource.name : '-')}</td></tr>
+            <tr><td style="color:#64748b; padding:4px 0;">Địa điểm:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${escapeHtml(resource ? resource.location : '-')}</td></tr>
+            <tr><td style="color:#64748b; padding:4px 0;">Thời gian:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${escapeHtml(booking.startTime)} - ${escapeHtml(booking.endTime)} (Ngày ${escapeHtml(booking.date)})</td></tr>
+            <tr><td style="color:#64748b; padding:4px 0;">Người đặt:</td><td style="font-weight:600; padding:4px 0 4px 12px;">${escapeHtml(booking.userName)}</td></tr>
             ${detailsHtml}
         </table>
     `;
@@ -637,9 +537,6 @@ function showToast(message, type = 'info') {
 }
 
 function setupEventListeners() {
-    const form = document.getElementById('bookingForm');
-    if (form) form.addEventListener('submit', handleBookingSubmit);
-
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
         backdrop.addEventListener('click', (e) => {
             if (e.target === backdrop) backdrop.classList.remove('active');
