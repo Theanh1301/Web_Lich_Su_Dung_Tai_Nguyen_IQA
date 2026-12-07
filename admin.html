@@ -2135,6 +2135,7 @@
             const tbody = document.getElementById('approvalsTableBody');
             tbody.innerHTML = '';
             const isViewer = currentAdminUser && currentAdminUser.role === 'VIEWER';
+            const pendingList = bookings.filter(b => b.status === 'PENDING');
             const pendingList = bookings
                 .filter(b => b.status === 'PENDING')
                 .sort((a, b) => {
@@ -2191,6 +2192,7 @@
                 tr.innerHTML = `
                     <td style="font-weight: 600;">${escapeHtml(b.title)}</td>
                     <td><span class="user-role-tag role-editor">${escapeHtml(resName)}</span></td>
+                    <td>${b.startTime} - ${b.endTime} (${b.date})</td>
                     <td>${escapeHtml(b.startTime)} - ${escapeHtml(b.endTime)} (${escapeHtml(dateDisplay)})</td>
                     <td>${escapeHtml(b.userName)} (${escapeHtml(b.userId)})</td>
                     <td style="font-size: 12px; color:#64748b;">${detailHtml}</td>
