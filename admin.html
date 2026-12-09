@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
     <!-- Google Fonts: Be Vietnam Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome Icons 6.5 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -23,6 +26,7 @@
             margin-bottom: 24px;
             flex-wrap: wrap;
         }
+
         .admin-tab-btn {
             padding: 12px 18px;
             font-size: 13.5px;
@@ -39,14 +43,17 @@
             transition: all 0.15s ease;
             font-family: inherit;
         }
+
         .admin-tab-btn:hover {
             color: var(--primary);
         }
+
         .admin-tab-btn.active {
             color: var(--primary);
             border-bottom-color: var(--primary);
             font-weight: 700;
         }
+
         .admin-table {
             width: 100%;
             border-collapse: collapse;
@@ -56,6 +63,7 @@
             box-shadow: var(--shadow-sm);
             border: 1px solid var(--border);
         }
+
         .admin-table th {
             background: #f8fafc;
             padding: 12px 16px;
@@ -66,15 +74,18 @@
             text-align: left;
             border-bottom: 1px solid var(--border);
         }
+
         .admin-table td {
             padding: 12px 16px;
             font-size: 13.5px;
             border-bottom: 1px solid var(--border);
             vertical-align: middle;
         }
+
         .admin-table tr:hover {
             background: #fafafa;
         }
+
         .sheet-card {
             background: #ffffff;
             border: 1px solid var(--border);
@@ -85,12 +96,14 @@
             justify-content: space-between;
             box-shadow: var(--shadow-sm);
         }
+
         .sheet-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 16px;
             margin-bottom: 24px;
         }
+
         .btn-icon {
             width: 32px;
             height: 32px;
@@ -104,21 +117,27 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- ================= ADMIN LOGIN CONTAINER ================= -->
-    <div id="adminLoginSection" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 24px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04); width: 100%; max-width: 440px; padding: 36px 32px;">
+    <div id="adminLoginSection"
+        style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; padding: 24px;">
+        <div
+            style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04); width: 100%; max-width: 440px; padding: 36px 32px;">
             <div style="text-align: center; margin-bottom: 24px;">
-                <div style="width: 58px; height: 58px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);">
+                <div
+                    style="width: 58px; height: 58px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h1 style="font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">ĐĂNG NHẬP QUẢN TRỊ VIÊN</h1>
+                <h1 style="font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">ĐĂNG NHẬP QUẢN TRỊ
+                    VIÊN</h1>
                 <p style="font-size: 13px; color: #64748b; font-weight: 500;">Viện Quản lý chất lượng và Khảo thí</p>
             </div>
 
             <!-- Thông báo lỗi đăng nhập -->
-            <div id="loginErrorMessage" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 18px; align-items: center; gap: 8px;">
+            <div id="loginErrorMessage"
+                style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 18px; align-items: center; gap: 8px;">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span id="loginErrorText"></span>
             </div>
@@ -126,31 +145,42 @@
             <!-- Form đăng nhập -->
             <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
                 <div class="form-group" style="margin-bottom: 16px;">
-                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #334155; margin-bottom: 6px;">Tài khoản đăng nhập <span style="color: #ef4444;">*</span></label>
+                    <label class="form-label"
+                        style="font-weight: 600; font-size: 13px; color: #334155; margin-bottom: 6px;">Tài khoản đăng
+                        nhập <span style="color: #ef4444;">*</span></label>
                     <div style="position: relative;">
-                        <i class="fa-regular fa-user" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 14px;"></i>
-                        <input type="text" id="loginEmail" class="form-control" placeholder="Ví dụ: theanhnguyen1301" style="padding-left: 38px; height: 42px; border-radius: 8px;" required autofocus>
+                        <i class="fa-regular fa-user"
+                            style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 14px;"></i>
+                        <input type="text" id="loginEmail" class="form-control" placeholder="Ví dụ: theanhnguyen1301"
+                            style="padding-left: 38px; height: 42px; border-radius: 8px;" required autofocus>
                     </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 22px;">
-                    <label class="form-label" style="font-weight: 600; font-size: 13px; color: #334155; margin-bottom: 6px;">Mật khẩu <span style="color: #ef4444;">*</span></label>
+                    <label class="form-label"
+                        style="font-weight: 600; font-size: 13px; color: #334155; margin-bottom: 6px;">Mật khẩu <span
+                            style="color: #ef4444;">*</span></label>
                     <div style="position: relative;">
-                        <i class="fa-solid fa-lock" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 14px;"></i>
-                        <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu..." style="padding-left: 38px; padding-right: 40px; height: 42px; border-radius: 8px;" required>
-                        <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 14px;"></i>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu..."
+                            style="padding-left: 38px; padding-right: 40px; height: 42px; border-radius: 8px;" required>
+                        <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')"
+                            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px;">
                             <i id="eyeIconLogin" class="fa-regular fa-eye"></i>
                         </button>
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; height: 44px; font-size: 14.5px; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);">
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; height: 44px; font-size: 14.5px; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);">
                     <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập Quản Trị
                 </button>
             </form>
 
             <div style="margin-top: 24px; text-align: center; border-top: 1px solid #f1f5f9; padding-top: 18px;">
-                <a href="index.html" style="font-size: 13px; color: #64748b; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="index.html"
+                    style="font-size: 13px; color: #64748b; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại trang xem lịch
                 </a>
             </div>
@@ -163,39 +193,47 @@
         <header class="app-header">
             <div class="header-container" style="justify-content: space-between; flex-wrap: wrap; gap: 12px;">
                 <div class="brand-section">
-                    <a href="index.html" class="btn btn-secondary" style="padding: 6px 12px;" onclick="DataService.logout()">
+                    <a href="index.html" class="btn btn-secondary" style="padding: 6px 12px;"
+                        onclick="DataService.logout()">
                         <i class="fa-solid fa-arrow-left"></i> Về Xem Lịch
                     </a>
                     <div>
-                        <h1 class="brand-title" style="font-size: 16px;">QUẢN TRỊ TÀI NGUYÊN - VIỆN QUẢN LÝ CHẤT LƯỢNG VÀ KHẢO THÍ</h1>
+                        <h1 class="brand-title" style="font-size: 16px;">QUẢN TRỊ TÀI NGUYÊN - VIỆN QUẢN LÝ CHẤT LƯỢNG
+                            VÀ KHẢO THÍ</h1>
                     </div>
                 </div>
                 <div class="header-actions" style="display:flex; align-items:center; gap:10px; flex-wrap: wrap;">
                     <!-- Huy hiệu trạng thái Tự động lưu tức thì -->
-                    <div class="auto-save-pill" id="autoSavePill" title="Mọi thao tác quản trị đều được máy chủ tự động ghi tức thì vào tệp sheet_data.js">
+                    <div class="auto-save-pill" id="autoSavePill"
+                        title="Mọi thao tác quản trị đều được máy chủ tự động ghi tức thì vào tệp sheet_data.js">
                         <span class="pulse-dot"></span>
                         <span>Tự động lưu: <b>sheet_data.js</b></span>
                     </div>
 
                     <!-- Thông tin Admin đang đăng nhập -->
-                    <div style="display: flex; align-items: center; gap: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 12px; border-radius: 20px; font-size: 12.5px;">
+                    <div
+                        style="display: flex; align-items: center; gap: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 12px; border-radius: 20px; font-size: 12.5px;">
                         <i class="fa-solid fa-circle-user" style="color: #2563eb; font-size: 15px;"></i>
                         <span id="currentAdminName" style="font-weight: 700; color: #1e293b;">-</span>
-                        <span id="currentAdminRoleBadge" style="background: #2563eb; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 12px; letter-spacing: 0.5px;">ADMIN</span>
+                        <span id="currentAdminRoleBadge"
+                            style="background: #2563eb; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 12px; letter-spacing: 0.5px;">ADMIN</span>
                     </div>
 
                     <!-- Nút Đổi Mật Khẩu -->
-                    <button class="btn btn-secondary btn-sm" onclick="openChangePasswordModal()" title="Đổi mật khẩu tài khoản quản trị">
+                    <button class="btn btn-secondary btn-sm" onclick="openChangePasswordModal()"
+                        title="Đổi mật khẩu tài khoản quản trị">
                         <i class="fa-solid fa-key" style="color: #f59e0b;"></i> Đổi Mật Khẩu
                     </button>
 
                     <!-- Nút Đồng Bộ Làm Mới Bảng Sheet -->
-                    <button class="btn btn-secondary btn-sm" onclick="safeSyncData()" title="Làm mới lại dữ liệu từ bộ nhớ/sheet mà không làm mất dữ liệu mới">
+                    <button class="btn btn-secondary btn-sm" onclick="safeSyncData()"
+                        title="Làm mới lại dữ liệu từ bộ nhớ/sheet mà không làm mất dữ liệu mới">
                         <i class="fa-solid fa-arrows-rotate" style="color: #2563eb;"></i> Đồng Bộ Sheet
                     </button>
 
                     <!-- Nút Đăng Xuất -->
-                    <button class="btn btn-secondary btn-sm" onclick="handleLogout()" title="Đăng xuất khỏi trang quản trị" style="color: #ef4444;">
+                    <button class="btn btn-secondary btn-sm" onclick="handleLogout()"
+                        title="Đăng xuất khỏi trang quản trị" style="color: #ef4444;">
                         <i class="fa-solid fa-right-from-bracket"></i> Đăng Xuất
                     </button>
                 </div>
@@ -204,729 +242,844 @@
 
         <!-- Main Container -->
         <main class="main-container">
-        <!-- Navigation Tabs -->
-        <div class="admin-nav-tabs">
-            <button class="admin-tab-btn active" id="navTabResources" onclick="switchAdminTab('tabResources')">
-                <i class="fa-solid fa-calendar-check"></i> Quản lý lịch dùng
-            </button>
-            <button class="admin-tab-btn" id="navTabCategories" onclick="switchAdminTab('tabCategories')">
-                <i class="fa-solid fa-cubes-stacked"></i> Danh mục tài nguyên
-            </button>
-            <button class="admin-tab-btn" id="navTabWhitelist" onclick="switchAdminTab('tabWhitelist')">
-                <i class="fa-solid fa-users-gear"></i> Tài khoản
-            </button>
-            <button class="admin-tab-btn" id="navTabApprovals" onclick="switchAdminTab('tabApprovals')">
-                <i class="fa-solid fa-clock-rotate-left"></i> Phê duyệt <span id="pendingBadge" style="background:#ef4444; color:white; font-size:10px; padding:2px 6px; border-radius:10px;">0</span>
-            </button>
-            <button class="admin-tab-btn" id="navTabSheets" onclick="switchAdminTab('tabSheets')">
-                <i class="fa-solid fa-table" style="color: #059669;"></i> Quản Lý Bảng Sheet & Lưu Trữ
-            </button>
-        </div>
-
-        <!-- ================= TAB 1: QUẢN LÝ TÀI NGUYÊN ================= -->
-        <div id="tabResources" class="admin-tab-pane">
-            <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px;">
-                <button class="btn btn-primary" id="btnOpenAddBooking" onclick="openAddBookingModal()">
-                    <i class="fa-solid fa-plus"></i> Thêm Lịch Dùng Mới
+            <!-- Navigation Tabs -->
+            <div class="admin-nav-tabs">
+                <button class="admin-tab-btn active" id="navTabResources" onclick="switchAdminTab('tabResources')">
+                    <i class="fa-solid fa-calendar-check"></i> Quản lý lịch dùng
+                </button>
+                <button class="admin-tab-btn" id="navTabCategories" onclick="switchAdminTab('tabCategories')">
+                    <i class="fa-solid fa-cubes-stacked"></i> Danh mục tài nguyên
+                </button>
+                <button class="admin-tab-btn" id="navTabWhitelist" onclick="switchAdminTab('tabWhitelist')">
+                    <i class="fa-solid fa-users-gear"></i> Tài khoản
+                </button>
+                <button class="admin-tab-btn" id="navTabApprovals" onclick="switchAdminTab('tabApprovals')">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Phê duyệt <span id="pendingBadge"
+                        style="background:#ef4444; color:white; font-size:10px; padding:2px 6px; border-radius:10px;">0</span>
+                </button>
+                <button class="admin-tab-btn" id="navTabSheets" onclick="switchAdminTab('tabSheets')">
+                    <i class="fa-solid fa-table" style="color: #059669;"></i> Quản Lý Bảng Sheet & Lưu Trữ
                 </button>
             </div>
 
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Mục đích sử dụng</th>
-                        <th>Tài nguyên sử dụng</th>
-                        <th>Người phụ trách</th>
-                        <th>Phòng ban / Đơn vị</th>
-                        <th>Ngày sử dụng</th>
-                        <th>Khung giờ sử dụng</th>
-                        <th>Trạng thái lịch dùng</th>
-                        <th>Ghi chú</th>
-                        <th style="text-align: right;">Hành động</th>
-                    </tr>
-                </thead>
-                <tbody id="bookingsTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- ================= TAB 2: TÀI NGUYÊN ================= -->
-        <div id="tabCategories" class="admin-tab-pane" style="display: none;">
-            <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px;">
-                <button class="btn btn-primary" id="btnOpenAddCategory" onclick="openAddCategoryModal()">
-                    <i class="fa-solid fa-plus"></i> Thêm Tài Nguyên Mới
-                </button>
-            </div>
-            
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Tài nguyên</th>
-                        <th>Danh mục tài nguyên</th>
-                        <th>Số lượng</th>
-                        <th>Phòng phụ trách</th>
-                        <th>Mô tả</th>
-                        <th style="text-align: right;">Hành Động</th>
-                    </tr>
-                </thead>
-                <tbody id="categoriesTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- ================= TAB 3: TÀI KHOẢN ================= -->
-        <div id="tabWhitelist" class="admin-tab-pane" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <div>
-                    <h2 style="font-size: 16px; font-weight: 700;">Danh Sách Tài Khoản & Phân Quyền</h2>
-                    <p style="font-size: 12.5px; color: #64748b;">Quản lý tài khoản email và mật khẩu của cán bộ được phép sử dụng hệ thống</p>
-                </div>
-                <button class="btn btn-primary" onclick="openAddWhitelistModal()">
-                    <i class="fa-solid fa-user-plus"></i> Thêm Tài Khoản Mới
-                </button>
-            </div>
-
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Địa Chỉ Email (Tên đăng nhập)</th>
-                        <th>Họ Và Tên</th>
-                        <th>Phòng Ban / Đơn Vị</th>
-                        <th>Vai Trò (Role)</th>
-                        <th>Mật Khẩu</th>
-                        <th style="text-align: right;">Hành Động</th>
-                    </tr>
-                </thead>
-                <tbody id="whitelistTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- ================= TAB 4: PHÊ DUYỆT ================= -->
-        <div id="tabApprovals" class="admin-tab-pane" style="display: none;">
-            <div style="margin-bottom: 16px;">
-                <h2 style="font-size: 16px; font-weight: 700;">Phê Duyệt Yêu Cầu Đặt Lịch</h2>
-                <p style="font-size: 12.5px; color: #64748b;">Xem và phê duyệt các yêu cầu sử dụng tài nguyên (Phòng máy, Phòng họp, Xe công vụ...)</p>
-            </div>
-
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Nội Dung Yêu Cầu</th>
-                        <th>Tài Nguyên</th>
-                        <th>Thời Gian Đặt</th>
-                        <th>Người Đặt</th>
-                        <th>Chi Tiết Kèm Theo</th>
-                        <th style="text-align: right;">Hành Động</th>
-                    </tr>
-                </thead>
-                <tbody id="approvalsTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- ================= TAB 5: QUẢN LÝ BẢNG SHEET & LƯU TRỮ (MỚI) ================= -->
-        <div id="tabSheets" class="admin-tab-pane" style="display: none;">
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 16px; font-weight: 700; color: #059669;">
-                    <i class="fa-solid fa-table"></i> Quản Lý Dữ Liệu Bảng Sheet & Lưu Trữ Vĩnh Viễn
-                </h2>
-                <p style="font-size: 12.5px; color: #64748b;">
-                    Mọi dữ liệu (tài khoản, dịch vụ, tài nguyên, lịch đặt) đều được lưu trữ theo cấu trúc bảng Sheet. Khi làm mới (reset/reload), dữ liệu mới của bạn <b>KHÔNG BAO GIỜ BỊ MẤT</b>.
-                </p>
-            </div>
-
-            <!-- Grid 4 Bảng Sheet -->
-            <div class="sheet-grid">
-                <!-- Sheet 1: Tài khoản -->
-                <div class="sheet-card">
-                    <div>
-                        <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
-                            <i class="fa-solid fa-users" style="color: #2563eb;"></i> Sheet 1: TaiKhoan_Whitelist
-                        </div>
-                        <div style="font-size:12px; color:#64748b; margin-top:4px;">
-                            Số lượng: <b id="countWhitelist">0</b> tài khoản
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('whitelist')">
-                        <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
+            <!-- ================= TAB 1: QUẢN LÝ TÀI NGUYÊN ================= -->
+            <div id="tabResources" class="admin-tab-pane">
+                <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px;">
+                    <button class="btn btn-primary" id="btnOpenAddBooking" onclick="openAddBookingModal()">
+                        <i class="fa-solid fa-plus"></i> Thêm Lịch Dùng Mới
                     </button>
                 </div>
 
-                <!-- Sheet 2: Dịch vụ -->
-                <div class="sheet-card">
-                    <div>
-                        <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
-                            <i class="fa-solid fa-layer-group" style="color: #7c3aed;"></i> Sheet 2: DichVu_Categories
-                        </div>
-                        <div style="font-size:12px; color:#64748b; margin-top:4px;">
-                            Số lượng: <b id="countCategories">0</b> dịch vụ
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('categories')">
-                        <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
-                    </button>
-                </div>
-
-                <!-- Sheet 3: Tài nguyên -->
-                <div class="sheet-card">
-                    <div>
-                        <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
-                            <i class="fa-solid fa-cubes-stacked" style="color: #059669;"></i> Sheet 3: TaiNguyen_Resources
-                        </div>
-                        <div style="font-size:12px; color:#64748b; margin-top:4px;">
-                            Số lượng: <b id="countResources">0</b> tài nguyên
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('resources')">
-                        <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
-                    </button>
-                </div>
-
-                <!-- Sheet 4: Lịch đặt -->
-                <div class="sheet-card">
-                    <div>
-                        <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
-                            <i class="fa-regular fa-calendar-check" style="color: #d97706;"></i> Sheet 4: LichDat_Bookings
-                        </div>
-                        <div style="font-size:12px; color:#64748b; margin-top:4px;">
-                            Số lượng: <b id="countBookings">0</b> lượt đặt
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('bookings')">
-                        <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
-                    </button>
-                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mục đích sử dụng</th>
+                            <th>Tài nguyên sử dụng</th>
+                            <th>Người phụ trách</th>
+                            <th>Phòng ban / Đơn vị</th>
+                            <th>Ngày sử dụng</th>
+                            <th>Khung giờ sử dụng</th>
+                            <th>Trạng thái lịch dùng</th>
+                            <th>Ghi chú</th>
+                            <th style="text-align: right;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody"></tbody>
+                </table>
             </div>
 
-            <!-- Tự Động Cập Nhật Tức Thì Vào File Dữ Liệu -->
-            <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:18px; margin-bottom:20px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <!-- ================= TAB 2: TÀI NGUYÊN ================= -->
+            <div id="tabCategories" class="admin-tab-pane" style="display: none;">
+                <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px;">
+                    <button class="btn btn-primary" id="btnOpenAddCategory" onclick="openAddCategoryModal()">
+                        <i class="fa-solid fa-plus"></i> Thêm Tài Nguyên Mới
+                    </button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Tài nguyên</th>
+                            <th>Danh mục tài nguyên</th>
+                            <th>Số lượng</th>
+                            <th>Phòng phụ trách</th>
+                            <th>Mô tả</th>
+                            <th style="text-align: right;">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoriesTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- ================= TAB 3: TÀI KHOẢN ================= -->
+            <div id="tabWhitelist" class="admin-tab-pane" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <div>
-                        <h3 style="font-size:15px; font-weight:700; color:#166534; display:flex; align-items:center; gap:8px;">
-                            <i class="fa-solid fa-bolt" style="color: #eab308;"></i> Tự Động Cập Nhật Tức Thì Vào File sheet_data.js
-                        </h3>
-                        <p style="font-size:12.5px; color:#15803d; margin-top:4px;" id="fileAccessStatusBadge">
-                            Mỗi khi bạn thêm/sửa tài khoản, dịch vụ, tài nguyên hay lịch đặt, hệ thống sẽ <b>tự động ghi thẳng tức thì vào tệp dữ liệu trên ổ đĩa</b>!
-                        </p>
+                        <h2 style="font-size: 16px; font-weight: 700;">Danh Sách Tài Khoản & Phân Quyền</h2>
+                        <p style="font-size: 12.5px; color: #64748b;">Quản lý tài khoản email và mật khẩu của cán bộ
+                            được phép sử dụng hệ thống</p>
                     </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button id="btnGrantFileAccess" class="btn btn-secondary" onclick="connectFileSystemAccess()" style="border-color:#16a34a; color:#166534;" title="Cấp quyền cho trình duyệt ghi thẳng vào sheet_data.js">
-                            <i class="fa-solid fa-key"></i> Cấp Quyền Ghi Trực Tiếp sheet_data.js
+                    <button class="btn btn-primary" onclick="openAddWhitelistModal()">
+                        <i class="fa-solid fa-user-plus"></i> Thêm Tài Khoản Mới
+                    </button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Địa Chỉ Email (Tên đăng nhập)</th>
+                            <th>Họ Và Tên</th>
+                            <th>Phòng Ban / Đơn Vị</th>
+                            <th>Vai Trò (Role)</th>
+                            <th>Mật Khẩu</th>
+                            <th style="text-align: right;">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="whitelistTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- ================= TAB 4: PHÊ DUYỆT ================= -->
+            <div id="tabApprovals" class="admin-tab-pane" style="display: none;">
+                <div style="margin-bottom: 16px;">
+                    <h2 style="font-size: 16px; font-weight: 700;">Phê Duyệt Yêu Cầu Đặt Lịch</h2>
+                    <p style="font-size: 12.5px; color: #64748b;">Xem và phê duyệt các yêu cầu sử dụng tài nguyên (Phòng
+                        máy, Phòng họp, Xe công vụ...)</p>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nội Dung Yêu Cầu</th>
+                            <th>Tài Nguyên</th>
+                            <th>Thời Gian Đặt</th>
+                            <th>Người Đặt</th>
+                            <th>Chi Tiết Kèm Theo</th>
+                            <th style="text-align: right;">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approvalsTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- ================= TAB 5: QUẢN LÝ BẢNG SHEET & LƯU TRỮ (MỚI) ================= -->
+            <div id="tabSheets" class="admin-tab-pane" style="display: none;">
+                <div style="margin-bottom: 20px;">
+                    <h2 style="font-size: 16px; font-weight: 700; color: #059669;">
+                        <i class="fa-solid fa-table"></i> Quản Lý Dữ Liệu Bảng Sheet & Lưu Trữ Vĩnh Viễn
+                    </h2>
+                    <p style="font-size: 12.5px; color: #64748b;">
+                        Mọi dữ liệu (tài khoản, dịch vụ, tài nguyên, lịch đặt) đều được lưu trữ theo cấu trúc bảng
+                        Sheet. Khi làm mới (reset/reload), dữ liệu mới của bạn <b>KHÔNG BAO GIỜ BỊ MẤT</b>.
+                    </p>
+                </div>
+
+                <!-- Grid 4 Bảng Sheet -->
+                <div class="sheet-grid">
+                    <!-- Sheet 1: Tài khoản -->
+                    <div class="sheet-card">
+                        <div>
+                            <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
+                                <i class="fa-solid fa-users" style="color: #2563eb;"></i> Sheet 1: TaiKhoan_Whitelist
+                            </div>
+                            <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                Số lượng: <b id="countWhitelist">0</b> tài khoản
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('whitelist')">
+                            <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
                         </button>
-                        <button class="btn btn-secondary" onclick="reloadFromSheetDataFile()" title="Nạp lại dữ liệu từ tệp sheet_data.js">
-                            <i class="fa-solid fa-rotate"></i> Nạp Lại Từ File
+                    </div>
+
+                    <!-- Sheet 2: Dịch vụ -->
+                    <div class="sheet-card">
+                        <div>
+                            <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
+                                <i class="fa-solid fa-layer-group" style="color: #7c3aed;"></i> Sheet 2:
+                                DichVu_Categories
+                            </div>
+                            <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                Số lượng: <b id="countCategories">0</b> dịch vụ
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('categories')">
+                            <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
                         </button>
-                        <button class="btn btn-primary" style="background:#16a34a; border-color:#15803d;" onclick="DataService.downloadSharedSheetDataJs()">
-                            <i class="fa-solid fa-download"></i> Tải File sheet_data.js
+                    </div>
+
+                    <!-- Sheet 3: Tài nguyên -->
+                    <div class="sheet-card">
+                        <div>
+                            <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
+                                <i class="fa-solid fa-cubes-stacked" style="color: #059669;"></i> Sheet 3:
+                                TaiNguyen_Resources
+                            </div>
+                            <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                Số lượng: <b id="countResources">0</b> tài nguyên
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('resources')">
+                            <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
+                        </button>
+                    </div>
+
+                    <!-- Sheet 4: Lịch đặt -->
+                    <div class="sheet-card">
+                        <div>
+                            <div style="font-size:14px; font-weight:700; color:#1e3a8a;">
+                                <i class="fa-regular fa-calendar-check" style="color: #d97706;"></i> Sheet 4:
+                                LichDat_Bookings
+                            </div>
+                            <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                Số lượng: <b id="countBookings">0</b> lượt đặt
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="exportSheetCsv('bookings')">
+                            <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Tải CSV
                         </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Kết nối Đồng Bộ Google Sheets Trực Tuyến -->
-            <div style="background:#ffffff; border:1px solid #bfdbfe; border-radius:10px; padding:20px; margin-bottom:20px;">
-                <h3 style="font-size:15px; font-weight:700; color:#1e40af; margin-bottom:8px;">
-                    <i class="fa-brands fa-google-drive"></i> Kết Nối Google Sheets Trực Tuyến (Tùy Chọn)
-                </h3>
-                <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">
-                    Nhập đường dẫn Google Apps Script Web App để đồng bộ 2 chiều trực tiếp với file Google Sheets của Viện. Mọi thay đổi sẽ được tự động lưu lên Google Sheets.
-                </p>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <input type="url" id="googleSheetUrlInput" class="form-control" style="flex:1; min-width:300px;" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
-                    <button class="btn btn-primary" onclick="saveAndSyncGoogleSheet()">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> Lưu & Đồng Bộ Lên Google Sheet
-                    </button>
-                    <button class="btn btn-secondary" onclick="pullFromGoogleSheet()">
-                        <i class="fa-solid fa-cloud-arrow-down"></i> Tải Về Từ Google Sheet
-                    </button>
-                </div>
-                <div style="font-size:11.5px; color:#64748b; margin-top:8px;">
-                    <i class="fa-solid fa-circle-info"></i> Tệp mã nguồn <code>google-sheet-sync.gs</code> đã được tạo sẵn trong thư mục để bạn dán vào Google Sheets.
-                </div>
-            </div>
-
-            <!-- Sao Lưu & Khôi Phục Toàn Bộ Hệ Thống -->
-            <div style="background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:20px;">
-                <h3 style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px;">
-                    <i class="fa-solid fa-shield-halved"></i> Sao Lưu & Bảo Vệ Toàn Bộ Dữ Liệu
-                </h3>
-                <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
-                    Bạn có thể tải toàn bộ dữ liệu (tài khoản, dịch vụ, tài nguyên, lịch đặt) về máy tính thành một tệp sao lưu an toàn hoặc khôi phục/gộp lại bất cứ khi nào.
-                </p>
-                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                    <button class="btn btn-secondary" onclick="DataService.exportFullBackupJson()">
-                        <i class="fa-solid fa-download"></i> Tải Tệp Sao Lưu Hệ Thống (.json)
-                    </button>
-
-                    <label class="btn btn-secondary" style="cursor:pointer; margin-bottom:0;">
-                        <i class="fa-solid fa-upload"></i> Khôi Phục / Gộp Từ Tệp Sao Lưu
-                        <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="handleRestoreBackupFile(event)">
-                    </label>
-
-                    <button class="btn btn-secondary" style="color:#059669;" onclick="mergeDefaultDataSafe()" title="Bổ sung thêm các danh mục hoặc tài nguyên mẫu nếu bị thiếu mà không xóa dữ liệu mới">
-                        <i class="fa-solid fa-plus-minus"></i> Bổ Sung Dữ Liệu Mẫu Thiếu (Không Mất Dữ Liệu Mới)
-                    </button>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- ================= MODAL: THÊM LỊCH DÙNG MỚI ================= -->
-    <div class="modal-backdrop" id="addBookingModal">
-        <div class="modal-card" style="max-width: 580px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-calendar-plus" style="color: #2563eb;"></i> Thêm Lịch Dùng Mới</div>
-                <button class="btn-close" onclick="closeModal('addBookingModal')">&times;</button>
-            </div>
-            <form id="addBookingForm" onsubmit="handleAddBooking(event)">
-                <div class="modal-body">
-                    <!-- Cảnh báo trùng lịch trực tiếp -->
-                    <div id="addBookingOverlapWarning" style="display: none; background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 10px 14px; color: #c2410c; font-size: 13px; font-weight: 600; margin-bottom: 14px; align-items: flex-start; gap: 8px;">
-                        <i class="fa-solid fa-triangle-exclamation" style="margin-top: 2px;"></i>
-                        <div id="addBookingOverlapText"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Tài Nguyên Sử Dụng <span class="required">*</span></label>
-                        <select id="bookingResourceSelect" class="form-control" required onchange="checkAddBookingOverlapLive()"></select>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Tiêu Đề / Mục Đích Sử Dụng <span class="required">*</span></label>
-                        <input type="text" id="bookingTitle" class="form-control" placeholder="Ví dụ: Thi kết thúc học phần / Họp giao ban / Đưa đón chuyên gia..." required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Ngày Sử Dụng <span class="required">*</span></label>
-                        <input type="date" id="bookingDate" class="form-control" required onchange="checkAddBookingOverlapLive()">
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Giờ Bắt Đầu <span class="required">*</span></label>
-                            <input type="time" id="bookingStartTime" class="form-control" required onchange="checkAddBookingOverlapLive()">
+                <!-- Tự Động Cập Nhật Tức Thì Vào File Dữ Liệu -->
+                <div
+                    style="background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:18px; margin-bottom:20px;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <h3
+                                style="font-size:15px; font-weight:700; color:#166534; display:flex; align-items:center; gap:8px;">
+                                <i class="fa-solid fa-bolt" style="color: #eab308;"></i> Tự Động Cập Nhật Tức Thì Vào
+                                File sheet_data.js
+                            </h3>
+                            <p style="font-size:12.5px; color:#15803d; margin-top:4px;" id="fileAccessStatusBadge">
+                                Mỗi khi bạn thêm/sửa tài khoản, dịch vụ, tài nguyên hay lịch đặt, hệ thống sẽ <b>tự động
+                                    ghi thẳng tức thì vào tệp dữ liệu trên ổ đĩa</b>!
+                            </p>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Giờ Kết Thúc <span class="required">*</span></label>
-                            <input type="time" id="bookingEndTime" class="form-control" required onchange="checkAddBookingOverlapLive()">
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Người Sử Dụng / Phụ Trách <span class="required">*</span></label>
-                            <input type="text" id="bookingUserName" class="form-control" placeholder="Họ và tên..." required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Đơn Vị / Phòng Ban</label>
-                            <input type="text" id="bookingUserDept" class="form-control" placeholder="Phòng CNTT, Khảo thí...">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Trạng Thái Lịch Dùng</label>
-                        <select id="bookingStatus" class="form-control">
-                            <option value="APPROVED" selected>Đã Duyệt (Hiển thị ngay trên lịch công khai)</option>
-                            <option value="PENDING">Chờ Duyệt (Chuyển vào Hàng đợi phê duyệt)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label class="form-label" style="margin-bottom: 0;">Ghi Chú Chi Tiết (Tùy chọn)</label>
-                            <span id="addBookingNotesCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký tự</span>
-                        </div>
-                        <textarea id="bookingNotes" class="form-control" rows="3" maxlength="1000" placeholder="Ví dụ: Số lượng người tham gia, lộ trình di chuyển, thiết bị mang theo... (Tối đa 1000 ký tự)" oninput="updateNotesCharCount(this, 'addBookingNotesCount')"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('addBookingModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Lưu Lịch Dùng</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: SỬA LỊCH DÙNG ================= -->
-    <div class="modal-backdrop" id="editBookingModal">
-        <div class="modal-card" style="max-width: 580px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> Sửa Lịch Đăng Ký Sử Dụng</div>
-                <button class="btn-close" onclick="closeModal('editBookingModal')">&times;</button>
-            </div>
-            <form id="editBookingForm" onsubmit="handleEditBooking(event)">
-                <input type="hidden" id="editBookingId">
-                <div class="modal-body">
-                    <!-- Cảnh báo trùng lịch trực tiếp khi sửa -->
-                    <div id="editBookingOverlapWarning" style="display: none; background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 10px 14px; color: #c2410c; font-size: 13px; font-weight: 600; margin-bottom: 14px; align-items: flex-start; gap: 8px;">
-                        <i class="fa-solid fa-triangle-exclamation" style="margin-top: 2px;"></i>
-                        <div id="editBookingOverlapText"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Tài Nguyên Sử Dụng <span class="required">*</span></label>
-                        <select id="editBookingResourceSelect" class="form-control" required onchange="checkEditBookingOverlapLive()"></select>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Tiêu Đề / Mục Đích Sử Dụng <span class="required">*</span></label>
-                        <input type="text" id="editBookingTitle" class="form-control" placeholder="Ví dụ: Thi kết thúc học phần / Họp giao ban / Đưa đón chuyên gia..." required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Ngày Sử Dụng <span class="required">*</span></label>
-                        <input type="date" id="editBookingDate" class="form-control" required onchange="checkEditBookingOverlapLive()">
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Giờ Bắt Đầu <span class="required">*</span></label>
-                            <input type="time" id="editBookingStartTime" class="form-control" required onchange="checkEditBookingOverlapLive()">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Giờ Kết Thúc <span class="required">*</span></label>
-                            <input type="time" id="editBookingEndTime" class="form-control" required onchange="checkEditBookingOverlapLive()">
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Người Sử Dụng / Phụ Trách <span class="required">*</span></label>
-                            <input type="text" id="editBookingUserName" class="form-control" placeholder="Họ và tên..." required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Đơn Vị / Phòng Ban</label>
-                            <input type="text" id="editBookingUserDept" class="form-control" placeholder="Phòng CNTT, Khảo thí...">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Trạng Thái Lịch Dùng</label>
-                        <select id="editBookingStatus" class="form-control">
-                            <option value="APPROVED">Đã Duyệt (Hiển thị ngay trên lịch công khai)</option>
-                            <option value="PENDING">Chờ Duyệt (Chuyển vào Hàng đợi phê duyệt)</option>
-                            <option value="REJECTED">Từ Chối</option>
-                            <option value="CANCELLED">Đã Hủy</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label class="form-label" style="margin-bottom: 0;">Ghi Chú Chi Tiết (Tùy chọn)</label>
-                            <span id="editBookingNotesCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký tự</span>
-                        </div>
-                        <textarea id="editBookingNotes" class="form-control" rows="3" maxlength="1000" placeholder="Ví dụ: Số lượng người tham gia, thiết bị mang theo... (Tối đa 1000 ký tự)" oninput="updateNotesCharCount(this, 'editBookingNotesCount')"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('editBookingModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Lịch Dùng</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: THÊM TÀI NGUYÊN MỚI ================= -->
-    <div class="modal-backdrop" id="addResourceModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-plus"></i> Thêm Tài Nguyên Mới</div>
-                <button class="btn-close" onclick="closeModal('addResourceModal')">&times;</button>
-            </div>
-            <form id="addResourceForm" onsubmit="handleAddResource(event)">
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label class="form-label">Thuộc Nhóm Dịch Vụ <span class="required">*</span></label>
-                        <select id="newResCategory" class="form-control" required></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Tên Tài Nguyên <span class="required">*</span></label>
-                        <input type="text" id="newResName" class="form-control" placeholder="VD: Phòng máy Chi nhánh 3 / Xe Fortuner 7 chỗ..." required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Địa Điểm / Cơ Sở <span class="required">*</span></label>
-                        <input type="text" id="newResLocation" class="form-control" placeholder="VD: Cơ sở 3 - Cầu Giấy / Tầng 2 Tòa B..." required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Sức Chứa / Đặc Điểm</label>
-                        <input type="text" id="newResCapacity" class="form-control" placeholder="VD: 40 máy tính, 16 chỗ ngồi, xe 7 chỗ...">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Google Calendar ID (Tùy chọn)</label>
-                        <input type="text" id="newResCalendarId" class="form-control" placeholder="VD: phongmay3@company.org">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('addResourceModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary">Lưu Vào Bảng Sheet</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: CHỈNH SỬA TÀI NGUYÊN (TAB QUẢN LÝ TÀI NGUYÊN) ================= -->
-    <div class="modal-backdrop" id="editResourceModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> Chỉnh Sửa Tài Nguyên</div>
-                <button class="btn-close" onclick="closeModal('editResourceModal')">&times;</button>
-            </div>
-            <form id="editResourceForm" onsubmit="handleEditResource(event)">
-                <input type="hidden" id="editResId">
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label class="form-label">Thuộc Nhóm Dịch Vụ <span class="required">*</span></label>
-                        <select id="editResCategory" class="form-control" required></select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Tên Tài Nguyên <span class="required">*</span></label>
-                        <input type="text" id="editResName" class="form-control" placeholder="VD: Phòng máy Chi nhánh 3 / Xe Fortuner 7 chỗ..." required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Địa Điểm / Cơ Sở <span class="required">*</span></label>
-                        <input type="text" id="editResLocation" class="form-control" placeholder="VD: Cơ sở 3 - Cầu Giấy / Tầng 2 Tòa B..." required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Sức Chứa / Đặc Điểm</label>
-                        <input type="text" id="editResCapacity" class="form-control" placeholder="VD: 40 máy tính, 16 chỗ ngồi, xe 7 chỗ...">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Google Calendar ID (Tùy chọn)</label>
-                        <input type="text" id="editResCalendarId" class="form-control" placeholder="VD: phongmay3@company.org">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('editResourceModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Tài Nguyên</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: THÊM TÀI NGUYÊN MỚI ================= -->
-    <div class="modal-backdrop" id="addCategoryModal">
-        <div class="modal-card" style="max-width: 540px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-layer-group" style="color: #2563eb;"></i> Thêm Tài Nguyên Mới</div>
-                <button class="btn-close" onclick="closeModal('addCategoryModal')">&times;</button>
-            </div>
-            <form id="addCategoryForm" onsubmit="handleAddCategory(event)">
-                <div class="modal-body">
-                    <!-- 1. Tên tài nguyên -->
-                    <div class="form-group">
-                        <label class="form-label">Tài nguyên <span class="required">*</span></label>
-                        <input type="text" id="newCatName" class="form-control" placeholder="Ví dụ: Phòng máy, Phòng họp, Xe công vụ..." required>
-                    </div>
-
-                    <!-- 2. Danh mục tài nguyên -->
-                    <div class="form-group">
-                        <label class="form-label">Danh mục tài nguyên <span class="required">*</span></label>
-                        <input type="text" id="newCatCatalogType" list="catalogSuggestions" class="form-control" placeholder="Ví dụ: Cơ sở vật chất / Phòng chức năng / Phương tiện di chuyển..." required>
-                        <datalist id="catalogSuggestions">
-                            <option value="Cơ sở vật chất">
-                            <option value="Phòng chức năng">
-                            <option value="Phương tiện di chuyển">
-                            <option value="Thiết bị CNTT & Khảo thí">
-                            <option value="Hội trường & Sự kiện">
-                            <option value="Phòng nghỉ / Lưu trú">
-                        </datalist>
-                    </div>
-
-                    <!-- 3. Số lượng & 4. Phòng phụ trách -->
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Số lượng <span class="required">*</span></label>
-                            <input type="text" id="newCatQuantity" class="form-control" placeholder="Ví dụ: 4 phòng, 1 phòng, 2 xe..." required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Phòng phụ trách <span class="required">*</span></label>
-                            <input type="text" id="newCatDept" class="form-control" placeholder="Ví dụ: Phòng CNTT, Phòng Hành chính..." required>
-                        </div>
-                    </div>
-
-                    <!-- 5. Mô tả (Giới hạn 1000 ký tự) -->
-                    <div class="form-group">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label class="form-label" style="margin-bottom: 0;">Mô tả</label>
-                            <span id="descCharCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký tự</span>
-                        </div>
-                        <textarea id="newCatDesc" class="form-control" rows="3" maxlength="1000" placeholder="Nhập thông tin mô tả chi tiết (tối đa 1000 ký tự)..." oninput="updateDescCharCount(this)"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('addCategoryModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Lưu Tài Nguyên</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: CHỈNH SỬA TÀI NGUYÊN (TAB TÀI NGUYÊN) ================= -->
-    <div class="modal-backdrop" id="editCategoryModal">
-        <div class="modal-card" style="max-width: 540px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> Chỉnh Sửa Thông Tin Tài Nguyên</div>
-                <button class="btn-close" onclick="closeModal('editCategoryModal')">&times;</button>
-            </div>
-            <form id="editCategoryForm" onsubmit="handleEditCategory(event)">
-                <input type="hidden" id="editCatId">
-                <div class="modal-body">
-                    <!-- 1. Tên tài nguyên -->
-                    <div class="form-group">
-                        <label class="form-label">Tài nguyên <span class="required">*</span></label>
-                        <input type="text" id="editCatName" class="form-control" placeholder="Ví dụ: Phòng máy, Phòng họp, Xe công vụ..." required>
-                    </div>
-
-                    <!-- 2. Danh mục tài nguyên -->
-                    <div class="form-group">
-                        <label class="form-label">Danh mục tài nguyên <span class="required">*</span></label>
-                        <input type="text" id="editCatCatalogType" list="catalogSuggestions" class="form-control" placeholder="Ví dụ: Cơ sở vật chất / Phòng chức năng / Phương tiện di chuyển..." required>
-                    </div>
-
-                    <!-- 3. Số lượng & 4. Phòng phụ trách -->
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Số lượng <span class="required">*</span></label>
-                            <input type="text" id="editCatQuantity" class="form-control" placeholder="Ví dụ: 4 phòng, 1 phòng, 2 xe..." required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Phòng phụ trách <span class="required">*</span></label>
-                            <input type="text" id="editCatDept" class="form-control" placeholder="Ví dụ: Phòng CNTT, Phòng Hành chính..." required>
-                        </div>
-                    </div>
-
-                    <!-- 5. Mô tả (Giới hạn 1000 ký tự) -->
-                    <div class="form-group">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label class="form-label" style="margin-bottom: 0;">Mô tả</label>
-                            <span id="editDescCharCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký tự</span>
-                        </div>
-                        <textarea id="editCatDesc" class="form-control" rows="3" maxlength="1000" placeholder="Nhập thông tin mô tả chi tiết (tối đa 1000 ký tự)..." oninput="updateEditDescCharCount(this)"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('editCategoryModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Tài Nguyên</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: THÊM EMAIL WHITELIST ================= -->
-    <div class="modal-backdrop" id="addWhitelistModal">
-        <div class="modal-card" style="max-width: 500px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-user-plus"></i> Thêm Email Vào Whitelist</div>
-                <button class="btn-close" onclick="closeModal('addWhitelistModal')">&times;</button>
-            </div>
-            <form id="addWhitelistForm" onsubmit="handleAddWhitelist(event)">
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label class="form-label">Địa Chỉ Email <span class="required">*</span></label>
-                        <input type="email" id="newWhEmail" class="form-control" placeholder="nhanvien@company.vn" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Họ Và Tên <span class="required">*</span></label>
-                        <input type="text" id="newWhName" class="form-control" placeholder="Nguyễn Văn X" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Phòng Ban / Bộ Phận</label>
-                        <input type="text" id="newWhDept" class="form-control" placeholder="Trung tâm Khảo thí / Phòng IT...">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Vai Trò (Phân Quyền) <span class="required">*</span></label>
-                        <select id="newWhRole" class="form-control" required>
-                            <option value="VIEWER">VIEWER (Người phân bổ tài nguyên - Quản lý lịch & tài nguyên)</option>
-                            <option value="EDITOR" selected>EDITOR (Người duyệt - Duyệt yêu cầu & quản lý lịch)</option>
-                            <option value="ADMIN">ADMIN (Quản trị viên - Toàn quyền hệ thống)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Mật Khẩu Đăng Nhập</label>
-                        <input type="text" id="newWhPassword" class="form-control" value="123456" placeholder="Mặc định: 123456">
-                        <span style="font-size: 11.5px; color: #64748b;">Mặc định là <b>123456</b>, cán bộ có thể đổi sau khi đăng nhập.</span>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('addWhitelistModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary">Lưu Vào Bảng Sheet</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: ĐỔI MẬT KHẨU CÁ NHÂN ================= -->
-    <div class="modal-backdrop" id="changePasswordModal">
-        <div class="modal-card" style="max-width: 440px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-key" style="color: #f59e0b;"></i> Đổi Mật Khẩu Tài Khoản</div>
-                <button class="btn-close" onclick="closeModal('changePasswordModal')">&times;</button>
-            </div>
-            <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label class="form-label">Tài Khoản Đang Đăng Nhập</label>
-                        <input type="text" id="cpEmail" class="form-control" readonly style="background: #f1f5f9; color: #64748b; font-weight: 600;">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Mật Khẩu Hiện Tại <span class="required">*</span></label>
-                        <div style="position: relative;">
-                            <input type="password" id="cpCurrentPass" class="form-control" placeholder="Nhập mật khẩu hiện tại (mặc định: 123456)" required>
-                            <button type="button" onclick="togglePasswordVisibility('cpCurrentPass', 'cpEye1')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer;">
-                                <i id="cpEye1" class="fa-regular fa-eye"></i>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button id="btnGrantFileAccess" class="btn btn-secondary"
+                                onclick="connectFileSystemAccess()" style="border-color:#16a34a; color:#166534;"
+                                title="Cấp quyền cho trình duyệt ghi thẳng vào sheet_data.js">
+                                <i class="fa-solid fa-key"></i> Cấp Quyền Ghi Trực Tiếp sheet_data.js
                             </button>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Mật Khẩu Mới <span class="required">*</span></label>
-                        <div style="position: relative;">
-                            <input type="password" id="cpNewPass" class="form-control" placeholder="Tối thiểu 4 ký tự" minlength="4" required>
-                            <button type="button" onclick="togglePasswordVisibility('cpNewPass', 'cpEye2')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer;">
-                                <i id="cpEye2" class="fa-regular fa-eye"></i>
+                            <button class="btn btn-secondary" onclick="reloadFromSheetDataFile()"
+                                title="Nạp lại dữ liệu từ tệp sheet_data.js">
+                                <i class="fa-solid fa-rotate"></i> Nạp Lại Từ File
                             </button>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Xác Nhận Mật Khẩu Mới <span class="required">*</span></label>
-                        <div style="position: relative;">
-                            <input type="password" id="cpConfirmPass" class="form-control" placeholder="Nhập lại mật khẩu mới" minlength="4" required>
-                            <button type="button" onclick="togglePasswordVisibility('cpConfirmPass', 'cpEye3')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer;">
-                                <i id="cpEye3" class="fa-regular fa-eye"></i>
+                            <button class="btn btn-primary" style="background:#16a34a; border-color:#15803d;"
+                                onclick="DataService.downloadSharedSheetDataJs()">
+                                <i class="fa-solid fa-download"></i> Tải File sheet_data.js
                             </button>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('changePasswordModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Lưu Mật Khẩu Mới</button>
-                </div>
-            </form>
-        </div>
-    </div>
 
-    <!-- ================= MODAL: ADMIN ĐỔI MẬT KHẨU CHO CÁN BỘ ================= -->
-    <div class="modal-backdrop" id="adminResetUserPassModal">
-        <div class="modal-card" style="max-width: 440px;">
-            <div class="modal-header">
-                <div class="modal-title"><i class="fa-solid fa-user-lock" style="color: #2563eb;"></i> Đặt Lại Mật Khẩu Cho Cán Bộ</div>
-                <button class="btn-close" onclick="closeModal('adminResetUserPassModal')">&times;</button>
+                <!-- Kết nối Đồng Bộ Google Sheets Trực Tuyến -->
+                <div
+                    style="background:#ffffff; border:1px solid #bfdbfe; border-radius:10px; padding:20px; margin-bottom:20px;">
+                    <h3 style="font-size:15px; font-weight:700; color:#1e40af; margin-bottom:8px;">
+                        <i class="fa-brands fa-google-drive"></i> Kết Nối Google Sheets Trực Tuyến (Tùy Chọn)
+                    </h3>
+                    <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">
+                        Nhập đường dẫn Google Apps Script Web App để đồng bộ 2 chiều trực tiếp với file Google Sheets
+                        của Viện. Mọi thay đổi sẽ được tự động lưu lên Google Sheets.
+                    </p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <input type="url" id="googleSheetUrlInput" class="form-control" style="flex:1; min-width:300px;"
+                            placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+                        <button class="btn btn-primary" onclick="saveAndSyncGoogleSheet()">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Lưu & Đồng Bộ Lên Google Sheet
+                        </button>
+                        <button class="btn btn-secondary" onclick="pullFromGoogleSheet()">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Tải Về Từ Google Sheet
+                        </button>
+                    </div>
+                    <div style="font-size:11.5px; color:#64748b; margin-top:8px;">
+                        <i class="fa-solid fa-circle-info"></i> Tệp mã nguồn <code>google-sheet-sync.gs</code> đã được
+                        tạo sẵn trong thư mục để bạn dán vào Google Sheets.
+                    </div>
+                </div>
+
+                <!-- Sao Lưu & Khôi Phục Toàn Bộ Hệ Thống -->
+                <div style="background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:20px;">
+                    <h3 style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px;">
+                        <i class="fa-solid fa-shield-halved"></i> Sao Lưu & Bảo Vệ Toàn Bộ Dữ Liệu
+                    </h3>
+                    <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
+                        Bạn có thể tải toàn bộ dữ liệu (tài khoản, dịch vụ, tài nguyên, lịch đặt) về máy tính thành một
+                        tệp sao lưu an toàn hoặc khôi phục/gộp lại bất cứ khi nào.
+                    </p>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                        <button class="btn btn-secondary" onclick="DataService.exportFullBackupJson()">
+                            <i class="fa-solid fa-download"></i> Tải Tệp Sao Lưu Hệ Thống (.json)
+                        </button>
+
+                        <label class="btn btn-secondary" style="cursor:pointer; margin-bottom:0;">
+                            <i class="fa-solid fa-upload"></i> Khôi Phục / Gộp Từ Tệp Sao Lưu
+                            <input type="file" id="backupFileInput" accept=".json" style="display:none;"
+                                onchange="handleRestoreBackupFile(event)">
+                        </label>
+
+                        <button class="btn btn-secondary" style="color:#059669;" onclick="mergeDefaultDataSafe()"
+                            title="Bổ sung thêm các danh mục hoặc tài nguyên mẫu nếu bị thiếu mà không xóa dữ liệu mới">
+                            <i class="fa-solid fa-plus-minus"></i> Bổ Sung Dữ Liệu Mẫu Thiếu (Không Mất Dữ Liệu Mới)
+                        </button>
+                    </div>
+                </div>
             </div>
-            <form id="adminResetUserPassForm" onsubmit="handleAdminResetUserPass(event)">
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label class="form-label">Email Cán Bộ</label>
-                        <input type="text" id="arUserEmail" class="form-control" readonly style="background: #f1f5f9; color: #64748b; font-weight: 600;">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Mật Khẩu Mới <span class="required">*</span></label>
-                        <input type="text" id="arUserNewPass" class="form-control" value="123456" placeholder="Mặc định: 123456" required>
-                        <span style="font-size: 11.5px; color: #64748b;">Bạn có thể nhập mật khẩu mới tùy ý hoặc giữ nguyên 123456 để đặt lại về mặc định.</span>
-                    </div>
+        </main>
+
+        <!-- ================= MODAL: THÊM LỊCH DÙNG MỚI ================= -->
+        <div class="modal-backdrop" id="addBookingModal">
+            <div class="modal-card" style="max-width: 580px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-calendar-plus" style="color: #2563eb;"></i> Thêm Lịch
+                        Dùng Mới</div>
+                    <button class="btn-close" onclick="closeModal('addBookingModal')">&times;</button>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('adminResetUserPassModal')">Hủy</button>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Mật Khẩu</button>
-                </div>
-            </form>
+                <form id="addBookingForm" onsubmit="handleAddBooking(event)">
+                    <div class="modal-body">
+                        <!-- Cảnh báo trùng lịch trực tiếp -->
+                        <div id="addBookingOverlapWarning"
+                            style="display: none; background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 10px 14px; color: #c2410c; font-size: 13px; font-weight: 600; margin-bottom: 14px; align-items: flex-start; gap: 8px;">
+                            <i class="fa-solid fa-triangle-exclamation" style="margin-top: 2px;"></i>
+                            <div id="addBookingOverlapText"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tài Nguyên Sử Dụng <span class="required">*</span></label>
+                            <select id="bookingResourceSelect" class="form-control" required
+                                onchange="checkAddBookingOverlapLive()"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tiêu Đề / Mục Đích Sử Dụng <span class="required">*</span></label>
+                            <input type="text" id="bookingTitle" class="form-control"
+                                placeholder="Ví dụ: Thi kết thúc học phần / Họp giao ban / Đưa đón chuyên gia..."
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Ngày Sử Dụng <span class="required">*</span></label>
+                            <input type="date" id="bookingDate" class="form-control" required
+                                onchange="checkAddBookingOverlapLive()">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Giờ Bắt Đầu <span class="required">*</span></label>
+                                <input type="time" id="bookingStartTime" class="form-control" required
+                                    onchange="checkAddBookingOverlapLive()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Giờ Kết Thúc <span class="required">*</span></label>
+                                <input type="time" id="bookingEndTime" class="form-control" required
+                                    onchange="checkAddBookingOverlapLive()">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Người Sử Dụng / Phụ Trách <span
+                                        class="required">*</span></label>
+                                <input type="text" id="bookingUserName" class="form-control" placeholder="Họ và tên..."
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Đơn Vị / Phòng Ban</label>
+                                <input type="text" id="bookingUserDept" class="form-control"
+                                    placeholder="Phòng CNTT, Khảo thí...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Trạng Thái Lịch Dùng</label>
+                            <select id="bookingStatus" class="form-control">
+                                <option value="APPROVED" selected>Đã Duyệt (Hiển thị ngay trên lịch công khai)</option>
+                                <option value="PENDING">Chờ Duyệt (Chuyển vào Hàng đợi phê duyệt)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label class="form-label" style="margin-bottom: 0;">Ghi Chú Chi Tiết (Tùy chọn)</label>
+                                <span id="addBookingNotesCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký
+                                    tự</span>
+                            </div>
+                            <textarea id="bookingNotes" class="form-control" rows="3" maxlength="1000"
+                                placeholder="Ví dụ: Số lượng người tham gia, lộ trình di chuyển, thiết bị mang theo... (Tối đa 1000 ký tự)"
+                                oninput="updateNotesCharCount(this, 'addBookingNotesCount')"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('addBookingModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Lưu Lịch
+                            Dùng</button>
+                    </div>
+                </form>
+            </div>
         </div>
-    </div>
+
+        <!-- ================= MODAL: SỬA LỊCH DÙNG ================= -->
+        <div class="modal-backdrop" id="editBookingModal">
+            <div class="modal-card" style="max-width: 580px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> Sửa Lịch
+                        Đăng Ký Sử Dụng</div>
+                    <button class="btn-close" onclick="closeModal('editBookingModal')">&times;</button>
+                </div>
+                <form id="editBookingForm" onsubmit="handleEditBooking(event)">
+                    <input type="hidden" id="editBookingId">
+                    <div class="modal-body">
+                        <!-- Cảnh báo trùng lịch trực tiếp khi sửa -->
+                        <div id="editBookingOverlapWarning"
+                            style="display: none; background: #fff7ed; border: 1px solid #fdba74; border-radius: 8px; padding: 10px 14px; color: #c2410c; font-size: 13px; font-weight: 600; margin-bottom: 14px; align-items: flex-start; gap: 8px;">
+                            <i class="fa-solid fa-triangle-exclamation" style="margin-top: 2px;"></i>
+                            <div id="editBookingOverlapText"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tài Nguyên Sử Dụng <span class="required">*</span></label>
+                            <select id="editBookingResourceSelect" class="form-control" required
+                                onchange="checkEditBookingOverlapLive()"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tiêu Đề / Mục Đích Sử Dụng <span class="required">*</span></label>
+                            <input type="text" id="editBookingTitle" class="form-control"
+                                placeholder="Ví dụ: Thi kết thúc học phần / Họp giao ban / Đưa đón chuyên gia..."
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Ngày Sử Dụng <span class="required">*</span></label>
+                            <input type="date" id="editBookingDate" class="form-control" required
+                                onchange="checkEditBookingOverlapLive()">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Giờ Bắt Đầu <span class="required">*</span></label>
+                                <input type="time" id="editBookingStartTime" class="form-control" required
+                                    onchange="checkEditBookingOverlapLive()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Giờ Kết Thúc <span class="required">*</span></label>
+                                <input type="time" id="editBookingEndTime" class="form-control" required
+                                    onchange="checkEditBookingOverlapLive()">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Người Sử Dụng / Phụ Trách <span
+                                        class="required">*</span></label>
+                                <input type="text" id="editBookingUserName" class="form-control"
+                                    placeholder="Họ và tên..." required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Đơn Vị / Phòng Ban</label>
+                                <input type="text" id="editBookingUserDept" class="form-control"
+                                    placeholder="Phòng CNTT, Khảo thí...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Trạng Thái Lịch Dùng</label>
+                            <select id="editBookingStatus" class="form-control">
+                                <option value="APPROVED">Đã Duyệt (Hiển thị ngay trên lịch công khai)</option>
+                                <option value="PENDING">Chờ Duyệt (Chuyển vào Hàng đợi phê duyệt)</option>
+                                <option value="REJECTED">Từ Chối</option>
+                                <option value="CANCELLED">Đã Hủy</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label class="form-label" style="margin-bottom: 0;">Ghi Chú Chi Tiết (Tùy chọn)</label>
+                                <span id="editBookingNotesCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký
+                                    tự</span>
+                            </div>
+                            <textarea id="editBookingNotes" class="form-control" rows="3" maxlength="1000"
+                                placeholder="Ví dụ: Số lượng người tham gia, thiết bị mang theo... (Tối đa 1000 ký tự)"
+                                oninput="updateNotesCharCount(this, 'editBookingNotesCount')"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('editBookingModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Lịch
+                            Dùng</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: THÊM TÀI NGUYÊN MỚI ================= -->
+        <div class="modal-backdrop" id="addResourceModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-plus"></i> Thêm Tài Nguyên Mới</div>
+                    <button class="btn-close" onclick="closeModal('addResourceModal')">&times;</button>
+                </div>
+                <form id="addResourceForm" onsubmit="handleAddResource(event)">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Thuộc Nhóm Dịch Vụ <span class="required">*</span></label>
+                            <select id="newResCategory" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tên Tài Nguyên <span class="required">*</span></label>
+                            <input type="text" id="newResName" class="form-control"
+                                placeholder="VD: Phòng máy Chi nhánh 3 / Xe Fortuner 7 chỗ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Địa Điểm / Cơ Sở <span class="required">*</span></label>
+                            <input type="text" id="newResLocation" class="form-control"
+                                placeholder="VD: Cơ sở 3 - Cầu Giấy / Tầng 2 Tòa B..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Sức Chứa / Đặc Điểm</label>
+                            <input type="text" id="newResCapacity" class="form-control"
+                                placeholder="VD: 40 máy tính, 16 chỗ ngồi, xe 7 chỗ...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Google Calendar ID (Tùy chọn)</label>
+                            <input type="text" id="newResCalendarId" class="form-control"
+                                placeholder="VD: phongmay3@company.org">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('addResourceModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Lưu Vào Bảng Sheet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: CHỈNH SỬA TÀI NGUYÊN (TAB QUẢN LÝ TÀI NGUYÊN) ================= -->
+        <div class="modal-backdrop" id="editResourceModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> Chỉnh Sửa
+                        Tài Nguyên</div>
+                    <button class="btn-close" onclick="closeModal('editResourceModal')">&times;</button>
+                </div>
+                <form id="editResourceForm" onsubmit="handleEditResource(event)">
+                    <input type="hidden" id="editResId">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Thuộc Nhóm Dịch Vụ <span class="required">*</span></label>
+                            <select id="editResCategory" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tên Tài Nguyên <span class="required">*</span></label>
+                            <input type="text" id="editResName" class="form-control"
+                                placeholder="VD: Phòng máy Chi nhánh 3 / Xe Fortuner 7 chỗ..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Địa Điểm / Cơ Sở <span class="required">*</span></label>
+                            <input type="text" id="editResLocation" class="form-control"
+                                placeholder="VD: Cơ sở 3 - Cầu Giấy / Tầng 2 Tòa B..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Sức Chứa / Đặc Điểm</label>
+                            <input type="text" id="editResCapacity" class="form-control"
+                                placeholder="VD: 40 máy tính, 16 chỗ ngồi, xe 7 chỗ...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Google Calendar ID (Tùy chọn)</label>
+                            <input type="text" id="editResCalendarId" class="form-control"
+                                placeholder="VD: phongmay3@company.org">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('editResourceModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Tài
+                            Nguyên</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: THÊM TÀI NGUYÊN MỚI ================= -->
+        <div class="modal-backdrop" id="addCategoryModal">
+            <div class="modal-card" style="max-width: 540px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-layer-group" style="color: #2563eb;"></i> Thêm Tài
+                        Nguyên Mới</div>
+                    <button class="btn-close" onclick="closeModal('addCategoryModal')">&times;</button>
+                </div>
+                <form id="addCategoryForm" onsubmit="handleAddCategory(event)">
+                    <div class="modal-body">
+                        <!-- 1. Tên tài nguyên -->
+                        <div class="form-group">
+                            <label class="form-label">Tài nguyên <span class="required">*</span></label>
+                            <input type="text" id="newCatName" class="form-control"
+                                placeholder="Ví dụ: Phòng máy, Phòng họp, Xe công vụ..." required>
+                        </div>
+
+                        <!-- 2. Danh mục tài nguyên -->
+                        <div class="form-group">
+                            <label class="form-label">Danh mục tài nguyên <span class="required">*</span></label>
+                            <input type="text" id="newCatCatalogType" list="catalogSuggestions" class="form-control"
+                                placeholder="Ví dụ: Cơ sở vật chất / Phòng chức năng / Phương tiện di chuyển..."
+                                required>
+                            <datalist id="catalogSuggestions">
+                                <option value="Cơ sở vật chất">
+                                <option value="Phòng chức năng">
+                                <option value="Phương tiện di chuyển">
+                                <option value="Thiết bị CNTT & Khảo thí">
+                                <option value="Hội trường & Sự kiện">
+                                <option value="Phòng nghỉ / Lưu trú">
+                            </datalist>
+                        </div>
+
+                        <!-- 3. Số lượng & 4. Phòng phụ trách -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Số lượng <span class="required">*</span></label>
+                                <input type="text" id="newCatQuantity" class="form-control"
+                                    placeholder="Ví dụ: 4 phòng, 1 phòng, 2 xe..." required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phòng phụ trách <span class="required">*</span></label>
+                                <input type="text" id="newCatDept" class="form-control"
+                                    placeholder="Ví dụ: Phòng CNTT, Phòng Hành chính..." required>
+                            </div>
+                        </div>
+
+                        <!-- 5. Mô tả (Giới hạn 1000 ký tự) -->
+                        <div class="form-group">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label class="form-label" style="margin-bottom: 0;">Mô tả</label>
+                                <span id="descCharCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký tự</span>
+                            </div>
+                            <textarea id="newCatDesc" class="form-control" rows="3" maxlength="1000"
+                                placeholder="Nhập thông tin mô tả chi tiết (tối đa 1000 ký tự)..."
+                                oninput="updateDescCharCount(this)"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('addCategoryModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Lưu Tài
+                            Nguyên</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: CHỈNH SỬA TÀI NGUYÊN (TAB TÀI NGUYÊN) ================= -->
+        <div class="modal-backdrop" id="editCategoryModal">
+            <div class="modal-card" style="max-width: 540px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> Chỉnh Sửa
+                        Thông Tin Tài Nguyên</div>
+                    <button class="btn-close" onclick="closeModal('editCategoryModal')">&times;</button>
+                </div>
+                <form id="editCategoryForm" onsubmit="handleEditCategory(event)">
+                    <input type="hidden" id="editCatId">
+                    <div class="modal-body">
+                        <!-- 1. Tên tài nguyên -->
+                        <div class="form-group">
+                            <label class="form-label">Tài nguyên <span class="required">*</span></label>
+                            <input type="text" id="editCatName" class="form-control"
+                                placeholder="Ví dụ: Phòng máy, Phòng họp, Xe công vụ..." required>
+                        </div>
+
+                        <!-- 2. Danh mục tài nguyên -->
+                        <div class="form-group">
+                            <label class="form-label">Danh mục tài nguyên <span class="required">*</span></label>
+                            <input type="text" id="editCatCatalogType" list="catalogSuggestions" class="form-control"
+                                placeholder="Ví dụ: Cơ sở vật chất / Phòng chức năng / Phương tiện di chuyển..."
+                                required>
+                        </div>
+
+                        <!-- 3. Số lượng & 4. Phòng phụ trách -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Số lượng <span class="required">*</span></label>
+                                <input type="text" id="editCatQuantity" class="form-control"
+                                    placeholder="Ví dụ: 4 phòng, 1 phòng, 2 xe..." required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phòng phụ trách <span class="required">*</span></label>
+                                <input type="text" id="editCatDept" class="form-control"
+                                    placeholder="Ví dụ: Phòng CNTT, Phòng Hành chính..." required>
+                            </div>
+                        </div>
+
+                        <!-- 5. Mô tả (Giới hạn 1000 ký tự) -->
+                        <div class="form-group">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label class="form-label" style="margin-bottom: 0;">Mô tả</label>
+                                <span id="editDescCharCount" style="font-size: 11.5px; color: #64748b;">0/1000 ký
+                                    tự</span>
+                            </div>
+                            <textarea id="editCatDesc" class="form-control" rows="3" maxlength="1000"
+                                placeholder="Nhập thông tin mô tả chi tiết (tối đa 1000 ký tự)..."
+                                oninput="updateEditDescCharCount(this)"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('editCategoryModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Tài
+                            Nguyên</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: THÊM EMAIL WHITELIST ================= -->
+        <div class="modal-backdrop" id="addWhitelistModal">
+            <div class="modal-card" style="max-width: 500px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-user-plus"></i> Thêm Email Vào Whitelist</div>
+                    <button class="btn-close" onclick="closeModal('addWhitelistModal')">&times;</button>
+                </div>
+                <form id="addWhitelistForm" onsubmit="handleAddWhitelist(event)">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Địa Chỉ Email <span class="required">*</span></label>
+                            <input type="email" id="newWhEmail" class="form-control" placeholder="nhanvien@company.vn"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Họ Và Tên <span class="required">*</span></label>
+                            <input type="text" id="newWhName" class="form-control" placeholder="Nguyễn Văn X" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phòng Ban / Bộ Phận</label>
+                            <input type="text" id="newWhDept" class="form-control"
+                                placeholder="Trung tâm Khảo thí / Phòng IT...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Vai Trò (Phân Quyền) <span class="required">*</span></label>
+                            <select id="newWhRole" class="form-control" required>
+                                <option value="VIEWER">VIEWER (Người phân bổ tài nguyên - Quản lý lịch & tài nguyên)
+                                </option>
+                                <option value="EDITOR" selected>EDITOR (Người duyệt - Duyệt yêu cầu & quản lý lịch)
+                                </option>
+                                <option value="ADMIN">ADMIN (Quản trị viên - Toàn quyền hệ thống)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mật Khẩu Đăng Nhập</label>
+                            <input type="text" id="newWhPassword" class="form-control" value="123456"
+                                placeholder="Mặc định: 123456">
+                            <span style="font-size: 11.5px; color: #64748b;">Mặc định là <b>123456</b>, cán bộ có thể
+                                đổi sau khi đăng nhập.</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('addWhitelistModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Lưu Vào Bảng Sheet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: ĐỔI MẬT KHẨU CÁ NHÂN ================= -->
+        <div class="modal-backdrop" id="changePasswordModal">
+            <div class="modal-card" style="max-width: 440px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-key" style="color: #f59e0b;"></i> Đổi Mật Khẩu Tài
+                        Khoản</div>
+                    <button class="btn-close" onclick="closeModal('changePasswordModal')">&times;</button>
+                </div>
+                <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Tài Khoản Đang Đăng Nhập</label>
+                            <input type="text" id="cpEmail" class="form-control" readonly
+                                style="background: #f1f5f9; color: #64748b; font-weight: 600;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mật Khẩu Hiện Tại <span class="required">*</span></label>
+                            <div style="position: relative;">
+                                <input type="password" id="cpCurrentPass" class="form-control"
+                                    placeholder="Nhập mật khẩu hiện tại (mặc định: 123456)" required>
+                                <button type="button" onclick="togglePasswordVisibility('cpCurrentPass', 'cpEye1')"
+                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer;">
+                                    <i id="cpEye1" class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mật Khẩu Mới <span class="required">*</span></label>
+                            <div style="position: relative;">
+                                <input type="password" id="cpNewPass" class="form-control"
+                                    placeholder="Tối thiểu 4 ký tự" minlength="4" required>
+                                <button type="button" onclick="togglePasswordVisibility('cpNewPass', 'cpEye2')"
+                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer;">
+                                    <i id="cpEye2" class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Xác Nhận Mật Khẩu Mới <span class="required">*</span></label>
+                            <div style="position: relative;">
+                                <input type="password" id="cpConfirmPass" class="form-control"
+                                    placeholder="Nhập lại mật khẩu mới" minlength="4" required>
+                                <button type="button" onclick="togglePasswordVisibility('cpConfirmPass', 'cpEye3')"
+                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer;">
+                                    <i id="cpEye3" class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('changePasswordModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Lưu Mật Khẩu
+                            Mới</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: ADMIN ĐỔI MẬT KHẨU CHO CÁN BỘ ================= -->
+        <div class="modal-backdrop" id="adminResetUserPassModal">
+            <div class="modal-card" style="max-width: 440px;">
+                <div class="modal-header">
+                    <div class="modal-title"><i class="fa-solid fa-user-lock" style="color: #2563eb;"></i> Đặt Lại Mật
+                        Khẩu Cho Cán Bộ</div>
+                    <button class="btn-close" onclick="closeModal('adminResetUserPassModal')">&times;</button>
+                </div>
+                <form id="adminResetUserPassForm" onsubmit="handleAdminResetUserPass(event)">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Email Cán Bộ</label>
+                            <input type="text" id="arUserEmail" class="form-control" readonly
+                                style="background: #f1f5f9; color: #64748b; font-weight: 600;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mật Khẩu Mới <span class="required">*</span></label>
+                            <input type="text" id="arUserNewPass" class="form-control" value="123456"
+                                placeholder="Mặc định: 123456" required>
+                            <span style="font-size: 11.5px; color: #64748b;">Bạn có thể nhập mật khẩu mới tùy ý hoặc giữ
+                                nguyên 123456 để đặt lại về mặc định.</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('adminResetUserPassModal')">Hủy</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cập Nhật Mật
+                            Khẩu</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
     </div> <!-- Đóng #adminPortal -->
 
@@ -2135,7 +2288,6 @@
             const tbody = document.getElementById('approvalsTableBody');
             tbody.innerHTML = '';
             const isViewer = currentAdminUser && currentAdminUser.role === 'VIEWER';
-            const pendingList = bookings.filter(b => b.status === 'PENDING');
             const pendingList = bookings
                 .filter(b => b.status === 'PENDING')
                 .sort((a, b) => {
@@ -2248,4 +2400,5 @@
         }
     </script>
 </body>
+
 </html>
